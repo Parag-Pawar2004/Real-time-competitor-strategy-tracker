@@ -33,25 +33,34 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
 
       - name: Check secrets are configured
+        id: config
         env:
           API_URL: ${{ secrets.API_URL }}
           COLLECTOR_TOKEN: ${{ secrets.COLLECTOR_TOKEN }}
         run: |
+          # Until an API is deployed there is nowhere to send readings, so the
+          # job skips instead of failing (and emailing) every six hours.
           if [ -z "$API_URL" ] || [ -z "$COLLECTOR_TOKEN" ]; then
-            echo "::error::Set the API_URL and COLLECTOR_TOKEN repository secrets."
-            exit 1
+            echo "::notice::Skipped: set the API_URL and COLLECTOR_TOKEN repository secrets to enable collection."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Wake the API (free tiers sleep when idle)
+        if: steps.config.outputs.ready == 'true'
         env:
           API_URL: ${{ secrets.API_URL }}
         run: curl -fsS --retry 5 --retry-delay 15 "$API_URL/health"
 
+      - name: Install dependencies
+        if: steps.config.outputs.ready == 'true'
+        run: pip install -r requirements.txt
+
       - name: Scrape and push
+        if: steps.config.outputs.ready == 'true'
         env:
           API_URL: ${{ secrets.API_URL }}
           COLLECTOR_TOKEN: ${{ secrets.COLLECTOR_TOKEN }}

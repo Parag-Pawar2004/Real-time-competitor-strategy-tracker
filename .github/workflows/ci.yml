@@ -57,10 +57,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Scan for committed credentials
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Scan full history for committed credentials
+        # The gitleaks command-line tool is free for every repo; the
+        # gitleaks-action wrapper needs a paid licence for organisation repos.
+        # Reviewed false positives are listed in .gitleaksignore.
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git . --no-banner --redact --verbose
 
   frontend:
     runs-on: ubuntu-latest

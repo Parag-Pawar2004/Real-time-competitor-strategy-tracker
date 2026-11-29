@@ -1,0 +1,41 @@
+# Reviewed gitleaks findings. Each line is a finding's fingerprint.
+# All 36 are in raw_scrapes_export.csv (removed in v2): saved Amazon/Flipkart
+# page code containing a public browser-monitoring key ("NRJS-...") that the
+# retailers ship in every page. Not a credential of this project.
+
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:29446
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:29447
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:29553
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:29554
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:29660
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:29661
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:59625
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:59626
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:59732
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:59733
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:59839
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:59840
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:89359
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:89360
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:89466
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:89467
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:89573
+361d5dc00599fe5d8f1d4b5d8ce619fe8c168526:raw_scrapes_export.csv:generic-api-key:89574
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:29446
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:29447
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:29553
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:29554
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:29660
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:29661
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:59625
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:59626
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:59732
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:59733
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:59839
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:59840
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:89359
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:89360
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:89466
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:89467
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:89573
+b79d487d4db6fb56690bc298569288f9b6208c18:raw_scrapes_export.csv:generic-api-key:89574
