@@ -149,6 +149,11 @@ def collect_once(
                 results.append(result)
                 continue
 
+            if listing.site_error:
+                result["status"], result["message"] = "site_error", "; ".join(listing.notes)
+                results.append(result)
+                continue
+
             last = db.latest_price(target.model, target.source) if db else None
             reason = validate(target, listing, last["price"] if last else None)
             result["method"] = listing.method
@@ -171,6 +176,7 @@ def collect_once(
                 "category": target.category,
                 "variant": target.variant,
                 "mrp": listing.mrp,
+                "offer_price": listing.offer_price,
                 "in_stock": listing.in_stock,
                 "title": listing.title,
                 "method": listing.method,
@@ -197,7 +203,8 @@ def collect_once(
             "stored": sum(r["status"] == "ok" for r in results),
             "rejected": sum(r["status"] == "rejected" for r in results),
             "blocked": sum(r["status"] in ("blocked", "throttled", "disallowed") for r in results),
-            "errors": sum(r["status"] in ("http_error", "network_error", "push_failed") for r in results),
+            "errors": sum(r["status"] in ("http_error", "network_error", "push_failed", "site_error")
+                          for r in results),
             "results": results,
         }
         summary["status"] = (

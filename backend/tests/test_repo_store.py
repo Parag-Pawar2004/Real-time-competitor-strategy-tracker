@@ -68,3 +68,23 @@ def test_amazon_review_snippets_are_parsed():
     listing = parse("Amazon", html)
     assert listing.reviews and listing.reviews[0]["rating"] == 4.0
     assert "battery" in listing.reviews[0]["text"]
+
+
+def test_flipkart_error_page_is_a_site_error_not_a_parse_failure():
+    listing = parse("Flipkart", page("flipkart_error.html"))
+    assert listing.site_error and listing.price is None
+
+
+def test_flipkart_mrp_and_offer_price_from_price_block():
+    listing = parse("Flipkart", page("flipkart_price_block.html"))
+    assert listing.price == 19_990
+    assert listing.mrp == 23_900          # not the 9,999 of a "similar product"
+    assert listing.offer_price == 18_990
+
+
+def test_schema_growth_rewrites_header_once(tmp_path):
+    from collector.repo_store import _append
+    path = tmp_path / "x.csv"
+    _append(path, ["a", "b"], [{"a": 1, "b": 2}])
+    _append(path, ["a", "b", "c"], [{"a": 3, "b": 4, "c": 5}])
+    assert rows(path) == [{"a": "1", "b": "2", "c": ""}, {"a": "3", "b": "4", "c": "5"}]

@@ -37,12 +37,15 @@ PRICE_PATTERN = re.compile(r"(\d[\d,]*(?:\.\d+)?)")
 class ParsedListing:
     price: float | None = None
     mrp: float | None = None
+    # Lowest price the page advertises after offers ("Buy at ₹..."), if shown.
+    offer_price: float | None = None
     rating: float | None = None
     review_count: int | None = None
     in_stock: bool | None = None
     title: str | None = None
     method: str | None = None
     blocked: bool = False
+    site_error: bool = False
     notes: list[str] = field(default_factory=list)
     # Review snippets shown on the product page itself (no extra requests).
     reviews: list[dict] = field(default_factory=list)
@@ -166,6 +169,19 @@ BLOCK_MARKERS = (
     "recaptcha",
     "access denied",
 )
+
+
+SITE_ERROR_MARKERS = (
+    'class="errorcode"',                               # Flipkart "Something went wrong" E00x pages
+    "sorry! we couldn't find that page",
+    "looking for something?",                          # Amazon dog page
+)
+
+
+def looks_like_site_error(html: str) -> bool:
+    """True for the retailer's own error page (not a block, not a product)."""
+    lowered = html.lower()
+    return any(marker in lowered for marker in SITE_ERROR_MARKERS)
 
 
 def looks_blocked(html: str) -> bool:
@@ -299,6 +315,10 @@ def parse_amazon(html: str) -> ParsedListing:
         listing.blocked = True
         listing.notes.append("bot challenge page")
         return listing
+    if looks_like_site_error(html) and "productTitle" not in html:
+        listing.site_error = True
+        listing.notes.append("retailer error page; will retry next run")
+        return listing
 
     soup = BeautifulSoup(html, "html.parser")
     listing.title, _ = first_text(soup, AMAZON_TITLE)
@@ -332,11 +352,51 @@ def parse_amazon(html: str) -> ParsedListing:
     return listing
 
 
+FLIPKART_DISCOUNT_BLOCK = re.compile(r"(\d{1,2})%\s*\|\s*([\d,]{4,})\s*\|\s*₹\s?([\d,]{4,})")
+FLIPKART_OFFER = re.compile(r"Buy at\s*₹\s?([\d,]{3,})")
+DESCRIPTION_RS = re.compile(r"Rs\.?\s?([\d,]+(?:\.\d+)?)")
+
+
+def flipkart_text_fallbacks(soup: BeautifulSoup, listing: ParsedListing) -> None:
+    """MRP and offer price from the visible price block, when CSS misses.
+
+    Flipkart renders the block as "<discount>% | <MRP> | ₹<price>"; the
+    discount block is only matched when its price equals the price already
+    read from structured data, so a neighbouring product's block can't leak in.
+    The JSON-LD description also states the list price as "Rs.<MRP>".
+    """
+    text = soup.get_text(" | ", strip=True)
+    if listing.mrp is None and listing.price:
+        for match in FLIPKART_DISCOUNT_BLOCK.finditer(text[:20_000]):
+            mrp, price = to_number(match.group(2)), to_number(match.group(3))
+            if price == listing.price and mrp and mrp > price:
+                listing.mrp = mrp
+                break
+    if listing.mrp is None and listing.price:
+        for product in json_ld_products(soup):
+            match = DESCRIPTION_RS.search(str(product.get("description", "")))
+            if match:
+                stated = to_number(match.group(1))
+                if stated and listing.price <= stated <= listing.price * 2:
+                    listing.mrp = stated
+                break
+    if listing.offer_price is None and listing.price:
+        match = FLIPKART_OFFER.search(text[:20_000])
+        if match:
+            offer = to_number(match.group(1))
+            if offer and 0.5 * listing.price <= offer <= listing.price:
+                listing.offer_price = offer
+
+
 def parse_flipkart(html: str) -> ParsedListing:
     listing = ParsedListing()
     if looks_blocked(html):
         listing.blocked = True
         listing.notes.append("bot challenge page")
+        return listing
+    if looks_like_site_error(html) and "application/ld+json" not in html:
+        listing.site_error = True
+        listing.notes.append("retailer error page (e.g. Flipkart E002); will retry next run")
         return listing
 
     soup = BeautifulSoup(html, "html.parser")
@@ -351,6 +411,7 @@ def parse_flipkart(html: str) -> ParsedListing:
 
     mrp_text, _ = first_text(soup, FLIPKART_MRP)
     listing.mrp = to_number(mrp_text)
+    flipkart_text_fallbacks(soup, listing)
 
     if listing.rating is None:
         rating_text, _ = first_text(soup, FLIPKART_RATING)

@@ -31,6 +31,7 @@ from pathlib import Path
 OBSERVATION_FIELDS = [
     "observed_at", "run_id", "category", "model", "variant", "source", "price",
     "mrp", "rating", "review_count", "in_stock", "method", "title", "url",
+    "offer_price",
 ]
 RUN_FIELDS = [
     "run_id", "started_at", "trigger", "category", "model", "source", "status",
@@ -47,6 +48,15 @@ DEFAULT_DIR = Path(__file__).resolve().parent.parent / "data" / "real"
 def _append(path: Path, fields: list[str], rows: list[dict]) -> None:
     if not rows:
         return
+    if path.exists() and path.stat().st_size > 0:
+        with path.open(newline="", encoding="utf-8") as handle:
+            header = next(csv.reader(handle), [])
+        if header != fields:
+            # Schema grew (new columns are only ever appended): rewrite once
+            # with the new header so old rows get empty values.
+            existing = _read(path)
+            path.write_text("", encoding="utf-8")
+            _append(path, fields, existing)
     new_file = not path.exists() or path.stat().st_size == 0
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", newline="", encoding="utf-8") as handle:
