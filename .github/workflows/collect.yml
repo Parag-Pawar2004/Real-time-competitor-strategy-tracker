@@ -49,7 +49,16 @@ jobs:
           SCRAPE_DELAY_SECONDS: "6"
         # --allow-empty: a fully blocked run is still a result worth
         # recording (runs.csv), not a reason to email a failure.
-        run: python -m collector.collect --source live --to-repo data/real --allow-empty
+        run: python -m collector.collect --source live --to-repo data/real --allow-empty --save-html pages
+
+      - name: Keep fetched pages for 3 days (selector debugging, not committed)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-${{ github.run_id }}
+          path: pages/
+          retention-days: 3
+          if-no-files-found: ignore
 
       - name: Commit new data
         run: |

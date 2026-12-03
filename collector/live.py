@@ -98,6 +98,7 @@ def collect_once(
     push_to: str | None = None,
     push_token: str | None = None,
     fetcher: PoliteFetcher | None = None,
+    save_html: str | Path | None = None,
 ) -> dict:
     """Run one collection pass. Returns the run summary.
 
@@ -132,6 +133,14 @@ def collect_once(
                 result["status"], result["message"] = fetched.status, fetched.message
                 results.append(result)
                 continue
+
+            if save_html:
+                # Debug aid: the raw page, for fixing selectors from real markup.
+                # Written outside the dataset and never committed.
+                folder = Path(save_html)
+                folder.mkdir(parents=True, exist_ok=True)
+                slug = f"{target.model}-{target.source}".replace(" ", "_")
+                (folder / f"{slug}.html").write_text(fetched.html or "", encoding="utf-8")
 
             listing = parse(target.source, fetched.html)
             if listing.blocked:

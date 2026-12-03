@@ -179,6 +179,7 @@ def main() -> None:
         action="store_true",
         help="Exit 0 even when nothing was stored (the run log still records why).",
     )
+    parser.add_argument("--save-html", help="Also save each fetched page here (debugging selectors).")
     args = parser.parse_args()
 
     settings = get_settings()
@@ -205,6 +206,7 @@ def main() -> None:
             targets=targets,
             push_to=args.push_to,
             push_token=os.getenv("COLLECTOR_TOKEN"),
+            save_html=args.save_html,
         )
         for result in summary.get("results", []):
             price = f"Rs {result['price']:,.0f}" if result["price"] else "-"
