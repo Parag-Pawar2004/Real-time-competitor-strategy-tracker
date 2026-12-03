@@ -161,6 +161,21 @@ export interface AuthResult {
 
 // ---- Endpoints -------------------------------------------------------------
 
+export interface ModuleResult {
+  status: "ready" | "collecting" | "error";
+  message?: string;
+  progress?: { have: number; need: number; unit: string; pct: number };
+  interpretation?: string;
+  [key: string]: unknown;
+}
+
+export interface AnalyticsSummary {
+  generated_at: string;
+  git_commit: string;
+  data: { days: number; listings: number; readings: number; reviews: number; first_day: string | null; last_day: string | null };
+  modules: Record<string, ModuleResult>;
+}
+
 export const api = {
   health: () => request<{ status: string }>("/health"),
 
@@ -232,6 +247,8 @@ export const api = {
     ),
 
   collectStatus: () => request<CollectionStatus>("/api/collect/status"),
+
+  analyticsSummary: () => request<AnalyticsSummary>("/api/analytics/summary"),
 
   runCollection: () =>
     request<{ status: string }>("/api/collect/run", { method: "POST" }),

@@ -1,0 +1,78 @@
+name: Analytics
+
+# Once a day (and after you push changes to the analytics code) this rebuilds
+# every analysis from the real scraped data in data/real, commits the outputs
+# (reports/, bi/exports/, models/registry.json, executed notebooks) and
+# publishes the dashboard in site/ to GitHub Pages.
+#
+# Nothing here ever uses simulated data. Modules without enough real history
+# publish their progress instead of results.
+
+on:
+  schedule:
+    - cron: "41 3 * * *"     # 09:11 IST, after the overnight collection runs
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["analytics/**", "notebooks/build_notebooks.py", ".github/workflows/analytics.yml"]
+
+concurrency:
+  group: analytics
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-analytics.txt
+
+      - name: Run all analyses on the real data
+        env:
+          MLFLOW_DISABLE_AGENT_HINT: "1"
+        run: |
+          python -m analytics.run_all
+          python -m notebooks.build_notebooks
+
+      - name: Commit outputs
+        run: |
+          git config user.name "analytics[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports bi/exports models/registry.json notebooks/*.ipynb site
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "analytics: daily rebuild from real data [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase --quiet origin "${GITHUB_REF_NAME}" && git push && break
+              sleep 5
+            done
+          fi
+
+      - name: Upload dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: analyse
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

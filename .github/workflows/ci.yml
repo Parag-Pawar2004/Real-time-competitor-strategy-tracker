@@ -20,7 +20,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Lint
-        run: ruff check ml backend collector --config ruff.toml
+        run: ruff check ml backend collector analytics notebooks/build_notebooks.py scripts/import_legacy_scrapes.py --config ruff.toml
 
       - name: Generate data and train models
         # Artifacts are not committed, so CI proves the pipeline reproduces
@@ -49,7 +49,7 @@ jobs:
 
       - name: Run tests
         # Scraper tests use saved pages and a fake fetcher: no network needed.
-        run: pytest --cov=ml --cov=backend/app --cov=collector --cov-report=term-missing
+        run: pytest --cov=ml --cov=backend/app --cov=collector --cov=analytics --cov-report=term-missing
 
   secret-scan:
     runs-on: ubuntu-latest

@@ -233,3 +233,14 @@ def test_reviews_endpoint_returns_stored_snippets(client, seeded):
 
 def test_model_card_names_its_training_data(client):
     assert client.get("/api/model-card").json()["data_source"] in {"synthetic", "live", "file"}
+
+
+def test_analytics_summary_endpoint(client, tmp_path, monkeypatch):
+    from app.routers import analytics as router
+
+    monkeypatch.setattr(router, "REPORTS", tmp_path)
+    assert client.get("/api/analytics/summary").status_code == 404
+    (tmp_path / "summary.json").write_text('{"modules": {}, "series": [1], "data": {}}')
+    body = client.get("/api/analytics/summary").json()
+    assert "series" not in body and body["modules"] == {}
+    assert client.get("/api/analytics/figures/..%2Fsummary.json").status_code == 404

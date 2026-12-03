@@ -35,7 +35,16 @@ import asyncio  # noqa: E402
 
 from .config import get_settings  # noqa: E402
 from .db import Database  # noqa: E402
-from .routers import alerts, assistant, auth, catalog, collection, forecast, health  # noqa: E402
+from .routers import (  # noqa: E402
+    alerts,
+    analytics,
+    assistant,
+    auth,
+    catalog,
+    collection,
+    forecast,
+    health,
+)
 from .services import live  # noqa: E402
 
 logging.basicConfig(
@@ -120,6 +129,7 @@ def create_app() -> FastAPI:
         catalog.router,
         alerts.router,
         assistant.router,
+        analytics.router,
     ):
         app.include_router(router)
 

@@ -1,19 +1,62 @@
 # Real-Time Competitor Strategy Tracker
 
-Scrapes live iPhone listing prices from Amazon and Flipkart on a schedule,
-forecasts where each price is heading 7 to 30 days out, flags unusual moves,
-and turns the forecasts into a defensible repricing recommendation.
+Scrapes real Amazon.in and Flipkart prices every six hours, keeps the data
+versioned in this repository, monitors its quality, and runs a full analytics
+and data-science layer on it: SQL warehouse, pricing insights, forecast
+benchmark, SHAP explanations, price elasticity, price-drop detection and
+review NLP.
+
+**[Live dashboard](https://parag-pawar2004.github.io/Real-time-competitor-strategy-tracker/)** · [Insights report](reports/insights.md) ·
+[18 SQL analyses](reports/sql_results.md) · [Data-quality scorecard](reports/data_quality.md) ·
+[Data-science results](reports/data_science.md) · [Notebooks](notebooks/)
 
 Originally built as a team project during an Infosys Springboard internship,
 where I led the team. This repository is my continuation of that work: the
 data pipeline, the modelling approach, the evaluation harness, the API and the
 deployment setup have been rebuilt. The [engineering notes](#engineering-notes)
 section is honest about what was wrong in the first version and why the fixes
-were necessary — that history is the most interesting part of the project.
+were necessary.
+
+> **Real data only.** Every analysis, chart and finding in `reports/`, the
+> notebooks and the dashboard is computed from prices actually scraped by
+> this project (`data/real/`). Methods that need more history than has been
+> collected so far show their progress instead of results, and switch on by
+> themselves as data accumulates. A synthetic dataset exists only to test the
+> forecasting API's pipeline in CI and is never used for reported results.
 
 ---
 
-## What it does
+## Analytics and data science on the scraped data
+
+| Area | What it does | Where |
+|---|---|---|
+| **Data collection** | "Git scraping": a scheduled GitHub Action scrapes 10 listings (iPhone 15/16/17, Galaxy S25, MacBook Air M4, AirPods Pro 2) and commits validated readings, a per-attempt run log and review snippets as CSV | `collector/`, `data/real/` |
+| **Data quality** | Scorecard of 9 automated checks (success rate, blocking, freshness, drift, coverage, duplicates, outliers, parsing method) and a before/after comparison with the original 2025 scraper | [`reports/data_quality.md`](reports/data_quality.md) |
+| **SQL / data warehouse** | Star schema (3 dimensions, 4 facts) and 18 documented business queries using window functions, gaps-and-islands, self-joins and conditional aggregation | `analytics/sql/`, [`reports/sql_results.md`](reports/sql_results.md) |
+| **BI exports** | Star-schema tables as CSV, ready to load into Power BI, Tableau or Looker Studio | `bi/exports/` |
+| **Pricing insights** | Discount depth, offer ("Buy at") savings, stock status, cross-retailer gaps, repricing frequency; each finding comes with its evidence and a recommendation | [`reports/insights.md`](reports/insights.md) |
+| **Forecast benchmark** | Naive, seasonal naive, drift, ETS, SARIMAX, LightGBM and random forest on one expanding-window backtest, with bootstrap intervals on each model's gain over naive | `analytics/forecasting.py` |
+| **Explainability** | SHAP global importance plus the main drivers of each listing's latest forecast | `analytics/explain.py` |
+| **Elasticity and simulation** | Log-log fixed-effects regression of demand (proxied by new ratings per day) on price, then the revenue impact of candidate prices with 90% intervals | `analytics/elasticity.py` |
+| **Price-drop events** | Detects drops of 5% or more against the prior 7-day high; a classifier predicts drops in the next 7 days, scored on a time split against the base rate | `analytics/events.py` |
+| **Review NLP** | VADER sentiment, aspect tagging (battery, camera, heating ...), NMF topics | `analytics/nlp.py` |
+| **Reproducibility** | Every result is tied to a SHA-256 fingerprint of the data and the git commit (`models/registry.json`, MLflow) | `analytics/tracking.py` |
+| **Dashboard and notebooks** | Public GitHub Pages dashboard and four executed case-study notebooks, rebuilt daily | `site/`, `notebooks/` |
+
+Every module is gated on how much real history exists (`analytics/config.py`):
+for example, the forecast benchmark waits for 45 days per listing, because a
+benchmark run on a few weeks of mostly unchanged prices produces confident
+numbers that mean nothing.
+
+```bash
+pip install -r requirements-analytics.txt
+python -m analytics.run_all          # every report, export, figure and the dashboard
+python -m notebooks.build_notebooks  # re-execute the notebooks
+```
+
+---
+
+## Forecasting API
 
 | Capability | Endpoint |
 |---|---|
@@ -35,9 +78,9 @@ Interactive documentation is at `/docs` once running.
 
 ---
 
-## Accuracy
+## Pipeline validation (synthetic data)
 
-Measured by rolling-origin cross-validation on a 3,222-row daily panel of the
+The API's forecaster is validated in CI by rolling-origin cross-validation on a 3,222-row daily panel of the
 synthetic bootstrap data (see [Data](#data)). Splits are chronological and
 never shuffled, so each score comes from a period that sits strictly after
 everything the model trained on.
@@ -119,11 +162,27 @@ already been computed into prose. It is never asked to produce a price.
 
 ## Live data collection
 
-The collector scrapes one fixed product page per tracked series, listed in
-`collector/targets.json`: the iPhone 15 and 16 (128 GB) and iPhone 17 (256 GB)
-on Amazon and Flipkart. Tracking a fixed variant matters: the first version
-scraped search-results pages, where the first price was often an advert, an
-accessory or a different storage size.
+The collector scrapes one fixed product page per tracked listing, listed in
+`collector/targets.json`. There are 10 listings across three categories:
+iPhone 15, 16 and 17, Galaxy S25, MacBook Air M4 (13-inch, 16/256 GB) and
+AirPods Pro 2. Each product page gives the price, MRP, the "Buy at" price
+after offers, rating, rating count, stock status and up to 10 review
+snippets. Tracking a fixed variant matters: the first version scraped
+search-results pages, where the first price was often an advert, an accessory
+or a different storage size.
+
+**Git scraping.** `.github/workflows/collect.yml` runs every six hours,
+appends to `data/real/observations.csv` (accepted readings), `runs.csv` (every
+attempt, failures included) and `reviews.csv`, and commits them. The
+repository history is the dataset. Every reading is versioned, and nothing
+has to be deployed for data to accumulate.
+
+**What the first real runs showed (3 Dec 2026).** Flipkart product pages
+return clean schema.org data to GitHub's runners. Amazon answers cloud IPs
+with a captcha, which the collector records as `blocked` and backs off from.
+It never tries to get around the challenge. For Amazon prices, run
+`scripts/collect_local.ps1` (Windows) or `scripts/collect_local.sh` from a home
+connection on a schedule. It writes to the same files and pushes.
 
 **How a reading is extracted.** Structured data first (schema.org JSON-LD,
 then product meta tags), because it exists for search engines and rarely
@@ -146,7 +205,7 @@ does not rotate proxies, solve CAPTCHAs or disguise itself. Each retailer's
 terms of use still apply, and checking them is the operator's responsibility.
 
 **Every run is logged.** Each product gets a result (`ok`, `rejected`,
-`blocked`, `throttled`, `disallowed`, `http_error`) with the extraction
+`blocked`, `throttled`, `disallowed`, `site_error`, `http_error`) with the extraction
 method used and a reason. `GET /api/collect/status` shows the last run
 product by product, so a stale selector shows up the same day it breaks.
 
@@ -155,12 +214,9 @@ product by product, so a stale selector shows up the same day it breaks.
 | Mode | How | When |
 |---|---|---|
 | Inside the API | `COLLECT_INTERVAL_MINUTES=240` | A host that stays up (Render starter, Railway, a VPS) |
-| GitHub Actions | `.github/workflows/collect.yml`, every six hours, pushes to `/api/collect/ingest` | A free tier that sleeps |
+| GitHub Actions | `.github/workflows/collect.yml`, every six hours, commits to `data/real/` (and forwards to `/api/collect/ingest` if `API_URL` is set) | Default; free |
+| From a home PC | `scripts/collect_local.ps1` / `.sh` via Task Scheduler or cron | Adds Amazon, which blocks cloud IPs |
 | By hand | `python -m collector.collect --source live` | Testing selectors locally |
-
-Retailers often challenge requests from cloud IP ranges, including GitHub's
-runners. If runs keep coming back `blocked`, run the collector from a home
-machine on a schedule and push with `--push-to`.
 
 **From synthetic to live models.** `RETRAIN_INTERVAL_HOURS=24` retrains daily.
 Until every series has `MIN_TRAINING_DAYS` (60 by default) of live history,
@@ -173,7 +229,17 @@ has about 20 days of readings.
 
 ## Data
 
-The bootstrap dataset is **synthetic and clearly labelled as such**. Its
+**Real data (`data/real/`)**, used by every analysis:
+
+| File | Contents |
+|---|---|
+| `observations.csv` | One row per accepted reading: timestamp, run, category, model, variant, retailer, price, MRP, offer price, rating, rating count, stock, extraction method, page title, URL |
+| `runs.csv` | One row per listing per run, including failures, with status, HTTP code and reason |
+| `reviews.csv` | De-duplicated review snippets: rating, title, text, date |
+| `legacy_2025.csv` | The team's original 102 search-page readings (Sep to Nov 2025), each labelled with today's validation verdict. Used only for the before/after quality comparison |
+
+**Synthetic bootstrap data (`data/competitor_prices_synthetic.csv`)**, used
+only to test the forecasting API's training pipeline in CI. The bootstrap dataset is **synthetic and clearly labelled as such**. Its
 launch prices match the tracked variants' Indian launch prices (₹79,900 for
 the iPhone 15 and 16, ₹82,900 for the iPhone 17), and it runs from April
 2025 to November 2026. It is generated by a documented stochastic price
@@ -271,10 +337,15 @@ moving to Postgres means changing that one module.
 ## Testing
 
 ```bash
-pytest --cov=ml --cov=backend/app --cov-report=term-missing
+pytest --cov=ml --cov=backend/app --cov=collector --cov=analytics --cov-report=term-missing
 ```
 
-67 tests covering the scraper (saved retailer pages, block detection,
+86 tests. The analytics tests check that every module reports `collecting`
+without enough data, and run every full code path (warehouse and all 18 SQL
+queries, quality checks, insights, the forecast benchmark, SHAP, elasticity,
+event detection, NLP and the dashboard build) on a generated test fixture in
+a temp directory. That fixture never feeds any reported result. The remaining
+tests cover the scraper (saved retailer pages, block detection,
 validation, run logging, token-authenticated ingestion), authentication and
 privilege escalation, input validation,
 forecast interval ordering, horizon validation, the retailer-label
@@ -371,9 +442,18 @@ repository ~146 MB to clone — both are now generated and gitignored.
 
 ## Limitations
 
-- The bundled data is synthetic. Reported accuracy describes performance on a
-  process whose structure is known, which is an upper bound on what to expect
-  from live retail data.
+- The real dataset started on 3 Dec 2026 and grows by about 4 readings per
+  listing per day. Trend findings need 7 days, elasticity 30 days and the
+  forecast benchmark 45 days per listing; until then those sections show
+  their progress.
+- Amazon blocks cloud runners, so Amazon prices (and every cross-retailer
+  comparison) depend on running the local collection script.
+- Elasticity uses new ratings per day as a demand proxy, because retailers
+  don't publish sales. It is a relative signal, labelled as a proxy everywhere.
+- Sale-event windows in `analytics/sale_calendar.csv` are approximate until
+  replaced with announced dates.
+- The forecasting API's accuracy table describes the synthetic validation
+  process, not live retail data.
 - SQLite is single-writer and needs a persistent disk.
 - Retailer pages change and retailers block automated clients, especially
   from cloud IP ranges. The run log shows when that happens; the fix is

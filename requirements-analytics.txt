@@ -1,0 +1,12 @@
+# Analytics and data-science layer (python -m analytics.run_all).
+# Kept separate from requirements.txt so the API image stays small.
+-r requirements.txt
+statsmodels>=0.14,<1.0
+shap>=0.46,<1.0
+mlflow-skinny>=2.16,<4.0
+vaderSentiment>=3.3,<4.0
+matplotlib>=3.8,<4.0
+tabulate>=0.9,<1.0
+nbformat>=5.10,<6.0
+nbconvert>=7.16,<8.0
+ipykernel>=6.29,<8.0

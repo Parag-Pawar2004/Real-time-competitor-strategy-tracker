@@ -20,6 +20,7 @@ import { AdminProducts } from "./pages/admin/AdminProducts";
 import { AdminSettings } from "./pages/admin/AdminSettings";
 import { AdminUsers } from "./pages/admin/AdminUsers";
 import { AdminReviews } from "./pages/admin/AdminReviews";
+import { AdminAnalytics } from "./pages/admin/AdminAnalytics";
 
 
 function App() {
@@ -50,6 +51,7 @@ function App() {
               <Route path="settings" element={<AdminSettings />} />
               <Route path="users" element={<AdminUsers />} />
               <Route path="reviews" element={<AdminReviews />} />
+              <Route path="analytics" element={<AdminAnalytics />} />
         </Route>
       </Routes>
     </AuthProvider>
