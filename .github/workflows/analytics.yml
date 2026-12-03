@@ -68,8 +68,11 @@ jobs:
           path: site
 
   deploy:
+    # Needs Pages enabled once: Settings > Pages > Source: "GitHub Actions".
+    # Until then this job is skipped over rather than failing the workflow.
     needs: analyse
     runs-on: ubuntu-latest
+    continue-on-error: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
