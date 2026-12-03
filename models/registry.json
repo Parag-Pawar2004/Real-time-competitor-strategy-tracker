@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-03T13:24:51+00:00",
-  "git_commit": "c9ab651",
+  "updated_at": "2026-12-03T13:31:22+00:00",
+  "git_commit": "4854619",
   "data_fingerprint": {
-    "observations.csv": "e306a0d0fd37e293",
-    "runs.csv": "989a82796ee552b9",
+    "observations.csv": "351a7f8c273035b7",
+    "runs.csv": "b177f31553344412",
     "reviews.csv": "312e855c3a17c3b7"
   },
   "tracker": "registry only (mlflow failed: UnsupportedModelRegistryStoreURIException)",
@@ -12,8 +12,8 @@
       "status": "ready",
       "headline": {
         "score": 78.0,
-        "runs": 2.0,
-        "accepted_readings": 10.0
+        "runs": 3.0,
+        "accepted_readings": 15.0
       }
     },
     "insights": {

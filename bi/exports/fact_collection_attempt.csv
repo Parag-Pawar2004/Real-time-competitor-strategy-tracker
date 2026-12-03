@@ -19,3 +19,13 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261203T130925-6c94e3,4,1,2026-12-03T18:39:25+0530,2026-12-03,throttled,,,,host asked us to slow down earlier in this run
 20261203T130925-6c94e3,4,2,2026-12-03T18:39:25+0530,2026-12-03,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
 20261203T130925-6c94e3,5,2,2026-12-03T18:39:25+0530,2026-12-03,ok,200.0,19990.0,json-ld,stored via json-ld
+20261203T132837-cf53a6,1,1,2026-12-03T18:58:37+0530,2026-12-03,blocked,200.0,,,bot challenge page; backing off until next run
+20261203T132837-cf53a6,1,2,2026-12-03T18:58:37+0530,2026-12-03,ok,200.0,59900.0,json-ld,stored via json-ld
+20261203T132837-cf53a6,2,1,2026-12-03T18:58:37+0530,2026-12-03,throttled,,,,host asked us to slow down earlier in this run
+20261203T132837-cf53a6,2,2,2026-12-03T18:58:37+0530,2026-12-03,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261203T132837-cf53a6,3,1,2026-12-03T18:58:37+0530,2026-12-03,throttled,,,,host asked us to slow down earlier in this run
+20261203T132837-cf53a6,3,2,2026-12-03T18:58:37+0530,2026-12-03,ok,200.0,89100.0,json-ld,stored via json-ld
+20261203T132837-cf53a6,6,2,2026-12-03T18:58:37+0530,2026-12-03,site_error,200.0,,,retailer error page (e.g. Flipkart E002); will retry next run
+20261203T132837-cf53a6,4,1,2026-12-03T18:58:37+0530,2026-12-03,throttled,,,,host asked us to slow down earlier in this run
+20261203T132837-cf53a6,4,2,2026-12-03T18:58:37+0530,2026-12-03,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261203T132837-cf53a6,5,2,2026-12-03T18:58:37+0530,2026-12-03,ok,200.0,19990.0,json-ld,stored via json-ld

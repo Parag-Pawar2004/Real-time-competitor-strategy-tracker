@@ -1,6 +1,6 @@
 model,source,consecutive_failures,from_run,to_run,statuses
-Galaxy S25,Flipkart,2,2026-12-03T18:37:20+0530,2026-12-03T18:39:25+0530,rejected
-MacBook Air M4,Amazon,2,2026-12-03T18:37:20+0530,2026-12-03T18:39:25+0530,throttled
-iPhone 15,Amazon,2,2026-12-03T18:37:20+0530,2026-12-03T18:39:25+0530,blocked
-iPhone 16,Amazon,2,2026-12-03T18:37:20+0530,2026-12-03T18:39:25+0530,throttled
-iPhone 17,Amazon,2,2026-12-03T18:37:20+0530,2026-12-03T18:39:25+0530,throttled
+Galaxy S25,Flipkart,3,2026-12-03T18:37:20+0530,2026-12-03T18:58:37+0530,"rejected,site_error"
+MacBook Air M4,Amazon,3,2026-12-03T18:37:20+0530,2026-12-03T18:58:37+0530,throttled
+iPhone 15,Amazon,3,2026-12-03T18:37:20+0530,2026-12-03T18:58:37+0530,blocked
+iPhone 16,Amazon,3,2026-12-03T18:37:20+0530,2026-12-03T18:58:37+0530,throttled
+iPhone 17,Amazon,3,2026-12-03T18:37:20+0530,2026-12-03T18:58:37+0530,throttled

@@ -1,43 +1,43 @@
 {
- "generated_at": "2026-12-03T13:24:52+00:00",
+ "generated_at": "2026-12-03T13:31:23+00:00",
  "data": {
   "fingerprint": {
-   "observations.csv": "e306a0d0fd37e293",
-   "runs.csv": "989a82796ee552b9",
+   "observations.csv": "351a7f8c273035b7",
+   "runs.csv": "b177f31553344412",
    "reviews.csv": "312e855c3a17c3b7"
   },
   "days": 1,
   "listings": 5,
   "first_day": "2026-12-03",
   "last_day": "2026-12-03",
-  "readings": 10,
+  "readings": 15,
   "reviews": 16
  },
- "git_commit": "c9ab651",
+ "git_commit": "4854619",
  "timings_seconds": {
-  "warehouse": 0.08,
+  "warehouse": 0.11,
   "sql": 0.05,
-  "quality": 0.04,
-  "insights": 0.03,
+  "quality": 0.03,
+  "insights": 0.13,
   "forecasting": 0.02,
   "explainability": 0,
-  "elasticity": 0.95,
-  "events": 0.23,
+  "elasticity": 1.01,
+  "events": 0.44,
   "nlp": 0.0
  },
  "modules": {
   "quality": {
    "status": "ready",
    "score": 78,
-   "as_of": "2026-12-03T18:39:25+05:30",
-   "runs": 2,
+   "as_of": "2026-12-03T18:58:37+05:30",
+   "runs": 3,
    "first_run": "2026-12-03T18:37:20+05:30",
-   "accepted_readings": 10,
+   "accepted_readings": 15,
    "checks": [
     {
      "check": "Collection success rate",
      "status": "warn",
-     "detail": "50% of 20 page fetches produced an accepted price.",
+     "detail": "50% of 30 page fetches produced an accepted price.",
      "value": 0.5
     },
     {
@@ -94,150 +94,151 @@
      "category": "Earbuds",
      "model": "AirPods Pro 2",
      "source": "Flipkart",
-     "attempts": 2,
-     "stored": 2,
+     "attempts": 3,
+     "stored": 3,
      "success_rate": 1.0,
      "failure_streak": 0,
-     "last_ok": "2026-12-03T18:39:25+05:30",
+     "last_ok": "2026-12-03T18:58:37+05:30",
      "hours_since_ok": 0.0,
      "top_failure": "",
      "status_counts": {
-      "ok": 2
+      "ok": 3
      }
     },
     {
      "category": "Smartphone",
      "model": "Galaxy S25",
      "source": "Flipkart",
-     "attempts": 2,
+     "attempts": 3,
      "stored": 0,
      "success_rate": 0.0,
-     "failure_streak": 2,
+     "failure_streak": 3,
      "last_ok": null,
      "hours_since_ok": null,
      "top_failure": "rejected: no price found by structured data or selectors",
      "status_counts": {
-      "rejected": 2
+      "rejected": 2,
+      "site_error": 1
      }
     },
     {
      "category": "Laptop",
      "model": "MacBook Air M4",
      "source": "Amazon",
-     "attempts": 2,
+     "attempts": 3,
      "stored": 0,
      "success_rate": 0.0,
-     "failure_streak": 2,
+     "failure_streak": 3,
      "last_ok": null,
      "hours_since_ok": null,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "throttled": 2
+      "throttled": 3
      }
     },
     {
      "category": "Laptop",
      "model": "MacBook Air M4",
      "source": "Flipkart",
-     "attempts": 2,
-     "stored": 2,
+     "attempts": 3,
+     "stored": 3,
      "success_rate": 1.0,
      "failure_streak": 0,
-     "last_ok": "2026-12-03T18:39:25+05:30",
+     "last_ok": "2026-12-03T18:58:37+05:30",
      "hours_since_ok": 0.0,
      "top_failure": "",
      "status_counts": {
-      "ok": 2
+      "ok": 3
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 15",
      "source": "Amazon",
-     "attempts": 2,
+     "attempts": 3,
      "stored": 0,
      "success_rate": 0.0,
-     "failure_streak": 2,
+     "failure_streak": 3,
      "last_ok": null,
      "hours_since_ok": null,
      "top_failure": "blocked: bot challenge page; backing off until next run",
      "status_counts": {
-      "blocked": 2
+      "blocked": 3
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 15",
      "source": "Flipkart",
-     "attempts": 2,
-     "stored": 2,
+     "attempts": 3,
+     "stored": 3,
      "success_rate": 1.0,
      "failure_streak": 0,
-     "last_ok": "2026-12-03T18:39:25+05:30",
+     "last_ok": "2026-12-03T18:58:37+05:30",
      "hours_since_ok": 0.0,
      "top_failure": "",
      "status_counts": {
-      "ok": 2
+      "ok": 3
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 16",
      "source": "Amazon",
-     "attempts": 2,
+     "attempts": 3,
      "stored": 0,
      "success_rate": 0.0,
-     "failure_streak": 2,
+     "failure_streak": 3,
      "last_ok": null,
      "hours_since_ok": null,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "throttled": 2
+      "throttled": 3
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 16",
      "source": "Flipkart",
-     "attempts": 2,
-     "stored": 2,
+     "attempts": 3,
+     "stored": 3,
      "success_rate": 1.0,
      "failure_streak": 0,
-     "last_ok": "2026-12-03T18:39:25+05:30",
+     "last_ok": "2026-12-03T18:58:37+05:30",
      "hours_since_ok": 0.0,
      "top_failure": "",
      "status_counts": {
-      "ok": 2
+      "ok": 3
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 17",
      "source": "Amazon",
-     "attempts": 2,
+     "attempts": 3,
      "stored": 0,
      "success_rate": 0.0,
-     "failure_streak": 2,
+     "failure_streak": 3,
      "last_ok": null,
      "hours_since_ok": null,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "throttled": 2
+      "throttled": 3
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 17",
      "source": "Flipkart",
-     "attempts": 2,
-     "stored": 2,
+     "attempts": 3,
+     "stored": 3,
      "success_rate": 1.0,
      "failure_streak": 0,
-     "last_ok": "2026-12-03T18:39:25+05:30",
+     "last_ok": "2026-12-03T18:58:37+05:30",
      "hours_since_ok": 0.0,
      "top_failure": "",
      "status_counts": {
-      "ok": 2
+      "ok": 3
      }
     }
    ],
@@ -255,13 +256,14 @@
     },
     "current": {
      "method": "fixed product pages, structured data first",
-     "attempts": 20,
+     "attempts": 30,
      "accepted_share": 0.5,
      "status_counts": {
-      "ok": 10,
-      "throttled": 6,
-      "blocked": 2,
-      "rejected": 2
+      "ok": 15,
+      "throttled": 9,
+      "blocked": 3,
+      "rejected": 2,
+      "site_error": 1
      }
     }
    }
@@ -282,6 +284,16 @@
    "listings": 5,
    "findings": [
     {
+     "finding": "Deepest discount: AirPods Pro 2 on Flipkart at 16% below MRP (₹19,990 vs ₹23,900). 1 listing(s) sell at full MRP.",
+     "evidence": "Latest observed day, listings where the retailer shows an MRP.",
+     "recommendation": "Use discount depth, not list price, when comparing promotional intensity between categories."
+    },
+    {
+     "finding": "Offers (bank/exchange-linked 'Buy at' prices) cut a further 4.7% on average across 5 listings, up to 5.0%.",
+     "evidence": "Difference between the listed price and the 'Buy at' price on each product page.",
+     "recommendation": "Track the offer price as its own series: retailers compete on offers while keeping list prices fixed."
+    },
+    {
      "finding": "2 tracked listing(s) are marked out of stock on the latest day: MacBook Air M4 (Flipkart), iPhone 16 (Flipkart).",
      "evidence": "schema.org availability on the product page.",
      "recommendation": "Exclude out-of-stock days from price comparisons; a price you cannot buy at is not competitive pressure."
@@ -299,10 +311,10 @@
      "source": "Flipkart",
      "date": "2026-12-03",
      "price": 19990.0,
-     "mrp": null,
-     "offer_price": null,
-     "discount_pct": null,
-     "offer_saving_pct": null,
+     "mrp": 23900.0,
+     "offer_price": 18990.0,
+     "discount_pct": 16.36,
+     "offer_saving_pct": 5.0,
      "rating": 4.6,
      "review_count": 2033,
      "in_stock": true
@@ -313,10 +325,10 @@
      "source": "Flipkart",
      "date": "2026-12-03",
      "price": 97900.0,
-     "mrp": null,
-     "offer_price": null,
-     "discount_pct": null,
-     "offer_saving_pct": null,
+     "mrp": 97900.0,
+     "offer_price": 93900.0,
+     "discount_pct": 0.0,
+     "offer_saving_pct": 4.09,
      "rating": 4.7,
      "review_count": 243,
      "in_stock": false
@@ -328,9 +340,9 @@
      "date": "2026-12-03",
      "price": 59900.0,
      "mrp": null,
-     "offer_price": null,
+     "offer_price": 56905.0,
      "discount_pct": null,
-     "offer_saving_pct": null,
+     "offer_saving_pct": 5.0,
      "rating": 4.6,
      "review_count": 10730,
      "in_stock": true
@@ -342,9 +354,9 @@
      "date": "2026-12-03",
      "price": 69900.0,
      "mrp": null,
-     "offer_price": null,
+     "offer_price": 66405.0,
      "discount_pct": null,
-     "offer_saving_pct": null,
+     "offer_saving_pct": 5.0,
      "rating": 4.6,
      "review_count": 9893,
      "in_stock": false
@@ -355,16 +367,18 @@
      "source": "Flipkart",
      "date": "2026-12-03",
      "price": 89100.0,
-     "mrp": null,
-     "offer_price": null,
-     "discount_pct": null,
-     "offer_saving_pct": null,
+     "mrp": 99900.0,
+     "offer_price": 85100.0,
+     "discount_pct": 10.81,
+     "offer_saving_pct": 4.49,
      "rating": 4.6,
-     "review_count": 3573,
+     "review_count": 3576,
      "in_stock": true
     }
    ],
-   "figures": {}
+   "figures": {
+    "discounts": "discounts.png"
+   }
   },
   "forecasting": {
    "status": "collecting",
@@ -480,7 +494,7 @@
      "question": "How deep is the current discount from MRP on each listing, where MRP is shown?",
      "business_use": "discount depth is the lever retailers advertise; compares promotional intensity.",
      "technique": "filtering NULLs, ratio arithmetic, latest-row selection.",
-     "rows": 0
+     "rows": 3
     },
     {
      "name": "10_lowest_price_and_when",
@@ -522,7 +536,7 @@
      "question": "How reliable is collection per retailer, and what goes wrong when it fails?",
      "business_use": "data-quality KPI; a pricing dashboard is only as good as its feed.",
      "technique": "grouped percentages plus a correlated breakdown by status.",
-     "rows": 4
+     "rows": 5
     },
     {
      "name": "16_failure_streaks",
@@ -550,9 +564,9 @@
     "dim_product": 6,
     "dim_source": 2,
     "dim_date": 1,
-    "fact_price_reading": 10,
+    "fact_price_reading": 15,
     "fact_daily_price": 5,
-    "fact_collection_attempt": 20,
+    "fact_collection_attempt": 30,
     "fact_review": 16
    }
   }
@@ -569,7 +583,7 @@
     19990.0
    ],
    "offers": [
-    null
+    18990.0
    ]
   },
   {
@@ -583,7 +597,7 @@
     97900.0
    ],
    "offers": [
-    null
+    93900.0
    ]
   },
   {
@@ -597,7 +611,7 @@
     59900.0
    ],
    "offers": [
-    null
+    56905.0
    ]
   },
   {
@@ -611,7 +625,7 @@
     69900.0
    ],
    "offers": [
-    null
+    66405.0
    ]
   },
   {
@@ -625,7 +639,7 @@
     89100.0
    ],
    "offers": [
-    null
+    85100.0
    ]
   }
  ]
