@@ -29,10 +29,12 @@ jobs:
   analyse:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      pages: ${{ steps.pages.outputs.enabled }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -62,17 +64,30 @@ jobs:
             done
           fi
 
+      - name: Is GitHub Pages enabled?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" --silent 2>/dev/null; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Dashboard not deployed: enable Pages once (Settings > Pages > Source: GitHub Actions). The site is still committed to site/."
+          fi
+
       - name: Upload dashboard
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
-    # Needs Pages enabled once: Settings > Pages > Source: "GitHub Actions".
-    # Until then this job is skipped over rather than failing the workflow.
+    # Runs only once Pages is enabled (Settings > Pages > Source: "GitHub
+    # Actions"); until then it is skipped, not failed.
     needs: analyse
+    if: needs.analyse.outputs.pages == 'true'
     runs-on: ubuntu-latest
-    continue-on-error: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
