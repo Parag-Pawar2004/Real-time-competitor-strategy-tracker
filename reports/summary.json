@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T13:31:23+00:00",
+ "generated_at": "2026-12-03T14:03:47+00:00",
  "data": {
   "fingerprint": {
    "observations.csv": "351a7f8c273035b7",
@@ -13,16 +13,16 @@
   "readings": 15,
   "reviews": 16
  },
- "git_commit": "4854619",
+ "git_commit": "838e715",
  "timings_seconds": {
-  "warehouse": 0.11,
-  "sql": 0.05,
+  "warehouse": 0.39,
+  "sql": 0.2,
   "quality": 0.03,
   "insights": 0.13,
-  "forecasting": 0.02,
+  "forecasting": 0.01,
   "explainability": 0,
-  "elasticity": 1.01,
-  "events": 0.44,
+  "elasticity": 1.17,
+  "events": 0.3,
   "nlp": 0.0
  },
  "modules": {
