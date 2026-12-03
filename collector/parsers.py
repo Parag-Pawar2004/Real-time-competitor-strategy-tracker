@@ -44,6 +44,8 @@ class ParsedListing:
     method: str | None = None
     blocked: bool = False
     notes: list[str] = field(default_factory=list)
+    # Review snippets shown on the product page itself (no extra requests).
+    reviews: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -177,6 +179,84 @@ def looks_blocked(html: str) -> bool:
     return any(marker in lowered for marker in BLOCK_MARKERS)
 
 
+
+# ---- Review snippets ----------------------------------------------------------
+
+MAX_REVIEWS_PER_PAGE = 10
+
+
+def _clean(text: str | None) -> str:
+    return re.sub(r"\s+", " ", text or "").replace("READ MORE", "").strip()
+
+
+def reviews_from_json_ld(soup: BeautifulSoup) -> list[dict]:
+    """schema.org Product.review entries, when a page includes them."""
+    found = []
+    for product in json_ld_products(soup):
+        reviews = product.get("review") or []
+        reviews = reviews if isinstance(reviews, list) else [reviews]
+        for review in reviews:
+            if not isinstance(review, dict):
+                continue
+            body = _clean(review.get("reviewBody") or review.get("description"))
+            if not body:
+                continue
+            rating = review.get("reviewRating") or {}
+            found.append({
+                "rating": to_number(rating.get("ratingValue")) if isinstance(rating, dict) else None,
+                "title": _clean(review.get("name")),
+                "text": body,
+                "date": str(review.get("datePublished") or ""),
+            })
+    return found[:MAX_REVIEWS_PER_PAGE]
+
+
+def amazon_reviews(soup: BeautifulSoup) -> list[dict]:
+    found = []
+    for block in soup.select('[data-hook="review"]')[:MAX_REVIEWS_PER_PAGE]:
+        body = block.select_one('[data-hook="review-body"]')
+        text = _clean(body.get_text(" ", strip=True) if body else "")
+        if not text:
+            continue
+        star = block.select_one('[data-hook="review-star-rating"], [data-hook="cmps-review-star-rating"]')
+        title = block.select_one('[data-hook="review-title"]')
+        date = block.select_one('[data-hook="review-date"]')
+        star_text = star.get_text(" ", strip=True) if star else ""
+        found.append({
+            "rating": to_number(star_text.split(" out of")[0]) if star_text else None,
+            # Amazon titles start with the star text; keep only the words.
+            "title": _clean(title.get_text(" ", strip=True) if title else "").split("stars ")[-1],
+            "text": text,
+            "date": _clean(date.get_text(" ", strip=True) if date else ""),
+        })
+    return found
+
+
+# Flipkart review blocks: rating badge, title, body. Class names rotate, so
+# both recent generations are listed.
+FLIPKART_REVIEW_BLOCK = ["div.col.EPCmJX", "div.col._2wzgFH", "div.RcXBOT"]
+FLIPKART_REVIEW_TEXT = ["div.ZmyHeo", "div.t-ZTKy", "div._6K-7Co"]
+FLIPKART_REVIEW_TITLE = ["p.z9E0IG", "p._2-N8zT"]
+FLIPKART_REVIEW_RATING = ["div.XQDdHH.Ga3i8K", "div._3LWZlK._1BLPMq", "div.XQDdHH"]
+
+
+def flipkart_reviews(soup: BeautifulSoup) -> list[dict]:
+    blocks = []
+    for selector in FLIPKART_REVIEW_BLOCK:
+        blocks = soup.select(selector)
+        if blocks:
+            break
+    found = []
+    for block in blocks[:MAX_REVIEWS_PER_PAGE]:
+        text, _ = first_text(block, FLIPKART_REVIEW_TEXT)
+        if not text:
+            continue
+        title, _ = first_text(block, FLIPKART_REVIEW_TITLE)
+        rating, _ = first_text(block, FLIPKART_REVIEW_RATING)
+        found.append({"rating": to_number(rating), "title": _clean(title), "text": _clean(text), "date": ""})
+    return found
+
+
 # ---- Retailer parsers -------------------------------------------------------
 
 # Ordered most stable first. Amazon's ids have been steady for years; its
@@ -246,6 +326,7 @@ def parse_amazon(html: str) -> ParsedListing:
             lowered = stock_text.lower()
             listing.in_stock = not ("unavailable" in lowered or "out of stock" in lowered)
 
+    listing.reviews = reviews_from_json_ld(soup) or amazon_reviews(soup)
     if listing.price is None:
         listing.notes.append("no price found by structured data or selectors")
     return listing
@@ -285,6 +366,7 @@ def parse_flipkart(html: str) -> ParsedListing:
         sold_out, _ = first_text(soup, FLIPKART_SOLD_OUT)
         listing.in_stock = not (sold_out and "sold out" in sold_out.lower())
 
+    listing.reviews = reviews_from_json_ld(soup) or flipkart_reviews(soup)
     if listing.price is None:
         listing.notes.append("no price found by structured data or selectors")
     return listing

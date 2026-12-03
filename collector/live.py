@@ -43,6 +43,9 @@ class Target:
     url: str
     variant: str = ""
     expect: tuple[str, ...] = ()
+    category: str = "Smartphone"
+    min_price: float = MIN_PLAUSIBLE_PRICE
+    max_price: float = MAX_PLAUSIBLE_PRICE
 
 
 def load_targets(path: Path | str | None = None) -> list[Target]:
@@ -56,6 +59,9 @@ def load_targets(path: Path | str | None = None) -> list[Target]:
                 url=entry["url"],
                 variant=entry.get("variant", ""),
                 expect=tuple(entry.get("expect", [])),
+                category=entry.get("category", "Smartphone"),
+                min_price=float(entry.get("min_price", MIN_PLAUSIBLE_PRICE)),
+                max_price=float(entry.get("max_price", MAX_PLAUSIBLE_PRICE)),
             )
         )
     return targets
@@ -65,8 +71,11 @@ def validate(target: Target, listing, last_price: float | None) -> str | None:
     """Return a rejection reason, or None if the reading can be stored."""
     if listing.price is None:
         return "; ".join(listing.notes) or "no price found"
-    if not MIN_PLAUSIBLE_PRICE <= listing.price <= MAX_PLAUSIBLE_PRICE:
-        return f"price {listing.price:,.0f} outside plausible band"
+    if not target.min_price <= listing.price <= target.max_price:
+        return (
+            f"price {listing.price:,.0f} outside plausible band "
+            f"{target.min_price:,.0f}-{target.max_price:,.0f}"
+        )
     if listing.rating is not None and not 0 <= listing.rating <= 5:
         return f"rating {listing.rating} out of range"
     if listing.title and target.expect:
@@ -112,6 +121,7 @@ def collect_once(
         for target in targets:
             result = {
                 "model": target.model, "source": target.source, "url": target.url,
+                "category": target.category,
                 "status": None, "http_status": None, "price": None,
                 "method": None, "message": "",
             }
@@ -148,7 +158,16 @@ def collect_once(
                 "review_text": None,
                 "url": target.url,
                 "observed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                # Extra fields; the API database ignores them, the repo store keeps them.
+                "category": target.category,
+                "variant": target.variant,
+                "mrp": listing.mrp,
+                "in_stock": listing.in_stock,
+                "title": listing.title,
+                "method": listing.method,
             }
+            if db is not None and listing.reviews and hasattr(db, "record_reviews"):
+                db.record_reviews(target, listing.reviews, observation["observed_at"])
             if push_to:
                 ok, message = push_observation(push_to, push_token, observation)
                 result["status"] = "ok" if ok else "push_failed"

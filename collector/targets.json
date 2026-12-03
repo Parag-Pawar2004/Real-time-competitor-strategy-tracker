@@ -1,47 +1,55 @@
 {
-  "_comment": "One fixed product page per tracked series. Keep the same storage variant on both retailers so prices are comparable. 'expect' words must all appear in the page title, which catches a URL that now redirects to a different product. Edit this file to track other products; no code changes needed.",
+  "_comment": "One fixed product page per tracked series. Keep the same configuration on both retailers so prices are comparable (colour may differ; storage and memory must not). 'expect' words must all appear in the page title, which catches a URL that now redirects to a different product. min_price/max_price reject readings that are clearly a parsing error for that product. Edit this file to track other products; no code changes needed. A product listed on only one retailer is still collected, but is left out of cross-retailer comparisons.",
   "targets": [
     {
-      "model": "iPhone 15",
-      "source": "Amazon",
-      "variant": "128 GB",
+      "category": "Smartphone", "model": "iPhone 15", "source": "Amazon", "variant": "128 GB",
       "url": "https://www.amazon.in/dp/B0CHX2F5QT",
-      "expect": ["iPhone 15", "128"]
+      "expect": ["iPhone 15", "128"], "min_price": 30000, "max_price": 120000
     },
     {
-      "model": "iPhone 15",
-      "source": "Flipkart",
-      "variant": "128 GB",
+      "category": "Smartphone", "model": "iPhone 15", "source": "Flipkart", "variant": "128 GB",
       "url": "https://www.flipkart.com/apple-iphone-15-black-128-gb/p/itm6ac6485515ae4",
-      "expect": ["iPhone 15", "128"]
+      "expect": ["iPhone 15", "128"], "min_price": 30000, "max_price": 120000
     },
     {
-      "model": "iPhone 16",
-      "source": "Amazon",
-      "variant": "128 GB",
+      "category": "Smartphone", "model": "iPhone 16", "source": "Amazon", "variant": "128 GB",
       "url": "https://www.amazon.in/dp/B0DGHZWBYB",
-      "expect": ["iPhone 16", "128"]
+      "expect": ["iPhone 16", "128"], "min_price": 35000, "max_price": 130000
     },
     {
-      "model": "iPhone 16",
-      "source": "Flipkart",
-      "variant": "128 GB",
+      "category": "Smartphone", "model": "iPhone 16", "source": "Flipkart", "variant": "128 GB",
       "url": "https://www.flipkart.com/apple-iphone-16-black-128-gb/p/itm3c9366c8c93cb",
-      "expect": ["iPhone 16", "128"]
+      "expect": ["iPhone 16", "128"], "min_price": 35000, "max_price": 130000
     },
     {
-      "model": "iPhone 17",
-      "source": "Amazon",
-      "variant": "256 GB",
+      "category": "Smartphone", "model": "iPhone 17", "source": "Amazon", "variant": "256 GB",
       "url": "https://www.amazon.in/dp/B0FQFYXCC4",
-      "expect": ["iPhone 17", "256"]
+      "expect": ["iPhone 17", "256"], "min_price": 45000, "max_price": 160000
     },
     {
-      "model": "iPhone 17",
-      "source": "Flipkart",
-      "variant": "256 GB",
+      "category": "Smartphone", "model": "iPhone 17", "source": "Flipkart", "variant": "256 GB",
       "url": "https://www.flipkart.com/apple-iphone-17-black-256-gb/p/itmc61b40459dd98",
-      "expect": ["iPhone 17", "256"]
+      "expect": ["iPhone 17", "256"], "min_price": 45000, "max_price": 160000
+    },
+    {
+      "category": "Smartphone", "model": "Galaxy S25", "source": "Flipkart", "variant": "12 GB / 256 GB",
+      "url": "https://www.flipkart.com/samsung-galaxy-s25-5g-navy-256-gb/p/itm277a7d1824e44",
+      "expect": ["Galaxy S25", "256"], "min_price": 30000, "max_price": 120000
+    },
+    {
+      "category": "Laptop", "model": "MacBook Air M4", "source": "Amazon", "variant": "13-inch, 16 GB / 256 GB",
+      "url": "https://www.amazon.in/dp/B0DZDDV7GC",
+      "expect": ["MacBook Air", "M4"], "min_price": 60000, "max_price": 150000
+    },
+    {
+      "category": "Laptop", "model": "MacBook Air M4", "source": "Flipkart", "variant": "13-inch, 16 GB / 256 GB",
+      "url": "https://www.flipkart.com/apple-macbook-air-m4-16-gb-256-gb-ssd-macos-sequoia-mw0y3hn-a/p/itmad81d112ad068",
+      "expect": ["MacBook Air", "M4", "256"], "min_price": 60000, "max_price": 150000
+    },
+    {
+      "category": "Earbuds", "model": "AirPods Pro 2", "source": "Flipkart", "variant": "USB-C MagSafe case",
+      "url": "https://www.flipkart.com/apple-airpods-pro-2nd-generation-magsafe-case-usb-c-bluetooth/p/itm60c8f5a308352",
+      "expect": ["AirPods Pro", "2nd"], "min_price": 10000, "max_price": 35000
     }
   ]
 }

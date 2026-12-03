@@ -166,17 +166,36 @@ def main() -> None:
         help="Send live readings to a deployed API (needs COLLECTOR_TOKEN) "
         "instead of the local database.",
     )
+    parser.add_argument(
+        "--to-repo",
+        nargs="?",
+        const="data/real",
+        help="Append live readings, the run log and review snippets to CSV "
+        "files in this directory (default data/real) instead of the database. "
+        "Used by the scheduled GitHub Action, which then commits the files.",
+    )
+    parser.add_argument(
+        "--allow-empty",
+        action="store_true",
+        help="Exit 0 even when nothing was stored (the run log still records why).",
+    )
     args = parser.parse_args()
 
     settings = get_settings()
-    db = Database(settings.sqlite_path)
-    db.initialise()
 
     if args.source == "live":
         import json
         import os
 
         from collector.live import collect_once, load_targets
+
+        if args.to_repo:
+            from collector.repo_store import RepoStore
+
+            db = RepoStore(args.to_repo)
+        else:
+            db = Database(settings.sqlite_path)
+            db.initialise()
 
         targets = load_targets(args.targets) if args.targets else None
         summary = collect_once(
@@ -195,8 +214,10 @@ def main() -> None:
             )
         print(json.dumps({k: v for k, v in summary.items() if k != "results"}))
         # Non-zero exit when nothing was stored, so a scheduled job shows red.
-        raise SystemExit(0 if summary.get("stored") else 1)
+        raise SystemExit(0 if summary.get("stored") or args.allow_empty else 1)
 
+    db = Database(settings.sqlite_path)
+    db.initialise()
     path = Path(
         args.file
         or Path(__file__).resolve().parent.parent / "data" / "competitor_prices_synthetic.csv"

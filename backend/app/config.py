@@ -64,7 +64,7 @@ class Settings(BaseSettings):
     alert_recipients: str = ""
 
     scrape_user_agent: str = (
-        "Mozilla/5.0 (compatible; CompetitorTracker/2.0; +https://example.org/bot)"
+        "Mozilla/5.0 (compatible; CompetitorTracker/2.0; +https://github.com/Parag-Pawar2004/Real-time-competitor-strategy-tracker)"
     )
     scrape_delay_seconds: float = 4.0
     respect_robots: bool = True

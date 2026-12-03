@@ -138,9 +138,12 @@ def normalise_model(value: str) -> str:
     if value is None:
         return "Unknown"
     text = str(value).strip().lower().replace("-", " ")
-    for number in ("17", "16", "15"):
-        if number in text:
-            return f"iPhone {number}"
+    # Only iPhone labels are canonicalised; other products (e.g. "Galaxy S25",
+    # whose name also contains digits) keep their own name.
+    if "iphone" in text or text.strip() in ("15", "16", "17"):
+        for number in ("17", "16", "15"):
+            if number in text:
+                return f"iPhone {number}"
     return str(value).strip()
 
 

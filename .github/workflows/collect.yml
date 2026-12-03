@@ -1,16 +1,21 @@
 name: Collect prices
 
-# Scrapes the product pages in collector/targets.json and pushes the readings
-# to the deployed API. Use this when the API runs on a free tier that sleeps,
-# or when you would rather not run the scraper inside the web process.
+# "Git scraping": every six hours this job scrapes the product pages listed in
+# collector/targets.json, appends what it saw to CSV files under data/real/
+# and commits them. The repository history is the dataset, and nothing has to
+# be deployed for real data to accumulate. The analytics workflow rebuilds
+# every report from these files once a day.
 #
-# Needs two repository secrets (Settings > Secrets and variables > Actions):
-#   API_URL          e.g. https://competitor-tracker-api.onrender.com
-#   COLLECTOR_TOKEN  the same value as the API's COLLECTOR_TOKEN
+# Every target gets a row in data/real/runs.csv on every run, including
+# failures (blocked, rejected, http_error ...), so the data-quality scorecard
+# can show exactly how reliable collection is.
 #
 # Retailers often challenge requests from cloud IP ranges, including GitHub's
-# runners. Blocked runs are logged as "blocked" and simply retried on the next
-# schedule; the collector does not try to get around challenges.
+# runners. Blocked runs are recorded and simply retried on the next schedule;
+# the collector does not try to get around challenges.
+#
+# Optional: set API_URL and COLLECTOR_TOKEN repository secrets to also forward
+# each run's readings to a deployed API.
 
 on:
   schedule:
@@ -21,10 +26,13 @@ concurrency:
   group: collect-prices
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -33,36 +41,40 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-      - name: Check secrets are configured
-        id: config
+      - name: Scrape into data/real
+        env:
+          SCRAPE_DELAY_SECONDS: "6"
+        # --allow-empty: a fully blocked run is still a result worth
+        # recording (runs.csv), not a reason to email a failure.
+        run: python -m collector.collect --source live --to-repo data/real --allow-empty
+
+      - name: Commit new data
+        run: |
+          git config user.name "price-collector[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/real
+          if git diff --cached --quiet; then
+            echo "No new data."
+            exit 0
+          fi
+          STORED=$(python -c "import csv;r=list(csv.DictReader(open('data/real/runs.csv')));last=r[-1]['run_id'];print(sum(1 for x in r if x['run_id']==last and x['status']=='ok'))")
+          git commit -m "data: collection run ($STORED readings stored) [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet origin "${GITHUB_REF_NAME}" && git push && break
+            sleep 5
+          done
+
+      - name: Forward to API (optional)
         env:
           API_URL: ${{ secrets.API_URL }}
           COLLECTOR_TOKEN: ${{ secrets.COLLECTOR_TOKEN }}
         run: |
-          # Until an API is deployed there is nowhere to send readings, so the
-          # job skips instead of failing (and emailing) every six hours.
           if [ -z "$API_URL" ] || [ -z "$COLLECTOR_TOKEN" ]; then
-            echo "::notice::Skipped: set the API_URL and COLLECTOR_TOKEN repository secrets to enable collection."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "API secrets not set; skipping forward."
+            exit 0
           fi
-
-      - name: Wake the API (free tiers sleep when idle)
-        if: steps.config.outputs.ready == 'true'
-        env:
-          API_URL: ${{ secrets.API_URL }}
-        run: curl -fsS --retry 5 --retry-delay 15 "$API_URL/health"
-
-      - name: Install dependencies
-        if: steps.config.outputs.ready == 'true'
-        run: pip install -r requirements.txt
-
-      - name: Scrape and push
-        if: steps.config.outputs.ready == 'true'
-        env:
-          API_URL: ${{ secrets.API_URL }}
-          COLLECTOR_TOKEN: ${{ secrets.COLLECTOR_TOKEN }}
-          SCRAPE_DELAY_SECONDS: "6"
-        run: python -m collector.collect --source live --push-to "$API_URL"
+          curl -fsS --retry 5 --retry-delay 15 "$API_URL/health" > /dev/null
+          python -m collector.push_csv "$API_URL"
