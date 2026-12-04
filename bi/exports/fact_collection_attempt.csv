@@ -29,3 +29,23 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261203T132837-cf53a6,4,1,2026-12-03T18:58:37+0530,2026-12-03,throttled,,,,host asked us to slow down earlier in this run
 20261203T132837-cf53a6,4,2,2026-12-03T18:58:37+0530,2026-12-03,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
 20261203T132837-cf53a6,5,2,2026-12-03T18:58:37+0530,2026-12-03,ok,200.0,19990.0,json-ld,stored via json-ld
+20261203T140754-26eb3d,1,1,2026-12-03T19:37:54+0530,2026-12-03,blocked,200.0,,,bot challenge page; backing off until next run
+20261203T140754-26eb3d,1,2,2026-12-03T19:37:54+0530,2026-12-03,ok,200.0,59900.0,json-ld,stored via json-ld
+20261203T140754-26eb3d,2,1,2026-12-03T19:37:54+0530,2026-12-03,throttled,,,,host asked us to slow down earlier in this run
+20261203T140754-26eb3d,2,2,2026-12-03T19:37:54+0530,2026-12-03,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261203T140754-26eb3d,3,1,2026-12-03T19:37:54+0530,2026-12-03,throttled,,,,host asked us to slow down earlier in this run
+20261203T140754-26eb3d,3,2,2026-12-03T19:37:54+0530,2026-12-03,ok,200.0,89100.0,json-ld,stored via json-ld
+20261203T140754-26eb3d,6,2,2026-12-03T19:37:54+0530,2026-12-03,site_error,200.0,,,retailer error page (e.g. Flipkart E002); will retry next run
+20261203T140754-26eb3d,4,1,2026-12-03T19:37:54+0530,2026-12-03,throttled,,,,host asked us to slow down earlier in this run
+20261203T140754-26eb3d,4,2,2026-12-03T19:37:54+0530,2026-12-03,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261203T140754-26eb3d,5,2,2026-12-03T19:37:54+0530,2026-12-03,ok,200.0,19990.0,json-ld,stored via json-ld
+20261204T075928-2feac4,1,1,2026-12-04T13:29:28+0530,2026-12-04,throttled,503.0,,,HTTP 503; skipping host until next run
+20261204T075928-2feac4,1,2,2026-12-04T13:29:28+0530,2026-12-04,throttled,429.0,,,HTTP 429; skipping host until next run
+20261204T075928-2feac4,2,1,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run
+20261204T075928-2feac4,2,2,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run
+20261204T075928-2feac4,3,1,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run
+20261204T075928-2feac4,3,2,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run
+20261204T075928-2feac4,6,2,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run
+20261204T075928-2feac4,4,1,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run
+20261204T075928-2feac4,4,2,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run
+20261204T075928-2feac4,5,2,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run

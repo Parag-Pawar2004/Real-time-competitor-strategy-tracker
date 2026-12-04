@@ -18,8 +18,8 @@ Each query answers one business question against the star-schema warehouse (`ana
 | [12](#12_sale_event_effect) | Are prices lower during known sale windows than outside them? | join to the date dimension, grouped comparison. | 5 |
 | [13](#13_weekday_pattern) | Do prices differ by day of week? | each day's price indexed to its listing's mean, then averaged by weekday. | 1 |
 | [14](#14_category_price_index) | How have prices moved per category since tracking began (first day = 100)? | FIRST_VALUE() to index each listing, then averaging across listings in a category. | 3 |
-| [15](#15_collection_success_by_retailer) | How reliable is collection per retailer, and what goes wrong when it fails? | grouped percentages plus a correlated breakdown by status. | 5 |
-| [16](#16_failure_streaks) | What are the longest runs of consecutive failed fetches per listing? | gaps-and-islands (difference of two ROW_NUMBER sequences). | 5 |
+| [15](#15_collection_success_by_retailer) | How reliable is collection per retailer, and what goes wrong when it fails? | grouped percentages plus a correlated breakdown by status. | 6 |
+| [16](#16_failure_streaks) | What are the longest runs of consecutive failed fetches per listing? | gaps-and-islands (difference of two ROW_NUMBER sequences). | 10 |
 | [17](#17_review_rating_distribution) | How are review star ratings distributed per product, and what share is 4 stars or above? | conditional aggregation across rating buckets. | 5 |
 | [18](#18_review_velocity_vs_price) | Do listings gain ratings faster on days their price is lower? | LAG() on two measures, then bucketed comparison. | 0 |
 
@@ -52,11 +52,11 @@ ORDER BY category, model, source;
 
 | category   | model          | source   |   price |   mrp |   rating | observed_at              |
 |:-----------|:---------------|:---------|--------:|------:|---------:|:-------------------------|
-| Earbuds    | AirPods Pro 2  | Flipkart |   19990 | 23900 |      4.6 | 2026-12-03T18:59:16+0530 |
-| Laptop     | MacBook Air M4 | Flipkart |   97900 | 97900 |      4.7 | 2026-12-03T18:59:09+0530 |
-| Smartphone | iPhone 15      | Flipkart |   59900 |   nan |      4.6 | 2026-12-03T18:58:40+0530 |
-| Smartphone | iPhone 16      | Flipkart |   69900 |   nan |      4.6 | 2026-12-03T18:58:47+0530 |
-| Smartphone | iPhone 17      | Flipkart |   89100 | 99900 |      4.6 | 2026-12-03T18:58:54+0530 |
+| Earbuds    | AirPods Pro 2  | Flipkart |   19990 | 23900 |      4.6 | 2026-12-03T19:38:37+0530 |
+| Laptop     | MacBook Air M4 | Flipkart |   97900 | 97900 |      4.7 | 2026-12-03T19:38:28+0530 |
+| Smartphone | iPhone 15      | Flipkart |   59900 |   nan |      4.6 | 2026-12-03T19:37:58+0530 |
+| Smartphone | iPhone 16      | Flipkart |   69900 |   nan |      4.6 | 2026-12-03T19:38:06+0530 |
+| Smartphone | iPhone 17      | Flipkart |   89100 | 99900 |      4.6 | 2026-12-03T19:38:13+0530 |
 
 <a id="02_cheapest_retailer_today"></a>
 ## 02. For each product on the latest day both retailers were observed, which one is cheaper and by how much?
@@ -476,11 +476,12 @@ ORDER BY s.source, attempts DESC;
 
 | source   | status     |   attempts |   pct_of_retailer |
 |:---------|:-----------|-----------:|------------------:|
-| Amazon   | throttled  |          9 |              75   |
-| Amazon   | blocked    |          3 |              25   |
-| Flipkart | ok         |         15 |              83.3 |
-| Flipkart | rejected   |          2 |              11.1 |
-| Flipkart | site_error |          1 |               5.6 |
+| Amazon   | throttled  |         16 |              80   |
+| Amazon   | blocked    |          4 |              20   |
+| Flipkart | ok         |         20 |              66.7 |
+| Flipkart | throttled  |          6 |              20   |
+| Flipkart | rejected   |          2 |               6.7 |
+| Flipkart | site_error |          2 |               6.7 |
 
 <a id="16_failure_streaks"></a>
 ## 16. What are the longest runs of consecutive failed fetches per listing?
@@ -514,13 +515,18 @@ LIMIT 20;
 
 </details>
 
-| model          | source   |   consecutive_failures | from_run                 | to_run                   | statuses            |
-|:---------------|:---------|-----------------------:|:-------------------------|:-------------------------|:--------------------|
-| Galaxy S25     | Flipkart |                      3 | 2026-12-03T18:37:20+0530 | 2026-12-03T18:58:37+0530 | rejected,site_error |
-| MacBook Air M4 | Amazon   |                      3 | 2026-12-03T18:37:20+0530 | 2026-12-03T18:58:37+0530 | throttled           |
-| iPhone 15      | Amazon   |                      3 | 2026-12-03T18:37:20+0530 | 2026-12-03T18:58:37+0530 | blocked             |
-| iPhone 16      | Amazon   |                      3 | 2026-12-03T18:37:20+0530 | 2026-12-03T18:58:37+0530 | throttled           |
-| iPhone 17      | Amazon   |                      3 | 2026-12-03T18:37:20+0530 | 2026-12-03T18:58:37+0530 | throttled           |
+| model          | source   |   consecutive_failures | from_run                 | to_run                   | statuses                      |
+|:---------------|:---------|-----------------------:|:-------------------------|:-------------------------|:------------------------------|
+| Galaxy S25     | Flipkart |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | rejected,site_error,throttled |
+| MacBook Air M4 | Amazon   |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
+| iPhone 15      | Amazon   |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | blocked,throttled             |
+| iPhone 16      | Amazon   |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
+| iPhone 17      | Amazon   |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
+| AirPods Pro 2  | Flipkart |                      1 | 2026-12-04T13:29:28+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
+| MacBook Air M4 | Flipkart |                      1 | 2026-12-04T13:29:28+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
+| iPhone 15      | Flipkart |                      1 | 2026-12-04T13:29:28+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
+| iPhone 16      | Flipkart |                      1 | 2026-12-04T13:29:28+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
+| iPhone 17      | Flipkart |                      1 | 2026-12-04T13:29:28+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
 
 <a id="17_review_rating_distribution"></a>
 ## 17. How are review star ratings distributed per product, and what share is 4 stars or above?
@@ -550,10 +556,10 @@ ORDER BY reviews DESC;
 
 | category   | model          | source   |   reviews |   avg_rating |   positive |   negative |   pct_4plus |
 |:-----------|:---------------|:---------|----------:|-------------:|-----------:|-----------:|------------:|
+| Smartphone | iPhone 15      | Flipkart |         4 |         4.75 |          4 |          0 |         100 |
 | Smartphone | iPhone 17      | Flipkart |         4 |         5    |          4 |          0 |         100 |
 | Earbuds    | AirPods Pro 2  | Flipkart |         3 |         5    |          3 |          0 |         100 |
 | Laptop     | MacBook Air M4 | Flipkart |         3 |         5    |          3 |          0 |         100 |
-| Smartphone | iPhone 15      | Flipkart |         3 |         4.67 |          3 |          0 |         100 |
 | Smartphone | iPhone 16      | Flipkart |         3 |         5    |          3 |          0 |         100 |
 
 <a id="18_review_velocity_vs_price"></a>

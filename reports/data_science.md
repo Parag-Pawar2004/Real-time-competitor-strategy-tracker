@@ -20,4 +20,4 @@ Every module below runs on the scraped data in `data/real/` only. Modules that n
 
 ## 5. Review sentiment and topics
 
-> **Collecting data.** Needs 20 reviews of real data for sentiment analysis; has 16. `████████░░` 80%
+> **Collecting data.** Needs 20 reviews of real data for sentiment analysis; has 17. `████████░░` 85%
