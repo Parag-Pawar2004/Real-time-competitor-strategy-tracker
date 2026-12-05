@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-04T13:50:17+00:00",
-  "git_commit": "6405b6a",
+  "updated_at": "2026-12-05T12:36:10+00:00",
+  "git_commit": "f8b0d00",
   "data_fingerprint": {
-    "observations.csv": "775353ffae057503",
-    "runs.csv": "b86fde8c9ce26373",
-    "reviews.csv": "052765638ca711fb"
+    "observations.csv": "e3072e78f655a7c9",
+    "runs.csv": "484e18e16ba2afec",
+    "reviews.csv": "15e5981972d94ec6"
   },
   "tracker": "registry only (mlflow failed: UnsupportedModelRegistryStoreURIException)",
   "modules": {
@@ -12,55 +12,55 @@
       "status": "ready",
       "headline": {
         "score": 67.0,
-        "runs": 5.0,
-        "accepted_readings": 20.0
+        "runs": 7.0,
+        "accepted_readings": 34.0
       }
     },
     "insights": {
       "status": "ready",
       "headline": {
-        "days": 1.0,
-        "listings": 5.0
+        "days": 2.0,
+        "listings": 7.0
       }
     },
     "forecasting": {
       "status": "collecting",
       "headline": {
-        "progress_have": 1.0,
+        "progress_have": 2.0,
         "progress_need": 45.0,
-        "progress_pct": 2.2
+        "progress_pct": 4.4
       }
     },
     "explainability": {
       "status": "collecting",
       "headline": {
-        "progress_have": 1.0,
+        "progress_have": 2.0,
         "progress_need": 45.0,
-        "progress_pct": 2.2
+        "progress_pct": 4.4
       }
     },
     "elasticity": {
       "status": "collecting",
       "headline": {
-        "progress_have": 1.0,
+        "progress_have": 2.0,
         "progress_need": 30.0,
-        "progress_pct": 3.3
+        "progress_pct": 6.7
       }
     },
     "events": {
       "status": "collecting",
       "headline": {
-        "progress_have": 1.0,
+        "progress_have": 2.0,
         "progress_need": 8.0,
-        "progress_pct": 12.5
+        "progress_pct": 25.0
       }
     },
     "nlp": {
       "status": "collecting",
       "headline": {
-        "progress_have": 17.0,
+        "progress_have": 18.0,
         "progress_need": 20.0,
-        "progress_pct": 85.0
+        "progress_pct": 90.0
       }
     },
     "sql": {

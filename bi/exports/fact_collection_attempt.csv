@@ -49,3 +49,23 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261204T075928-2feac4,4,1,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run
 20261204T075928-2feac4,4,2,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run
 20261204T075928-2feac4,5,2,2026-12-04T13:29:28+0530,2026-12-04,throttled,,,,host asked us to slow down earlier in this run
+20261204T205647-d5f2d2,1,1,2026-12-05T02:26:47+0530,2026-12-05,rejected,200.0,,,no price found by structured data or selectors
+20261204T205647-d5f2d2,1,2,2026-12-05T02:26:47+0530,2026-12-05,ok,200.0,59900.0,json-ld,stored via json-ld
+20261204T205647-d5f2d2,2,1,2026-12-05T02:26:47+0530,2026-12-05,ok,200.0,76990.0,css:#tp_price_block_total_price_ww .a-offscreen,stored via css:#tp_price_block_total_price_ww .a-offscreen
+20261204T205647-d5f2d2,2,2,2026-12-05T02:26:47+0530,2026-12-05,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261204T205647-d5f2d2,3,1,2026-12-05T02:26:47+0530,2026-12-05,ok,200.0,94900.0,css:#tp_price_block_total_price_ww .a-offscreen,stored via css:#tp_price_block_total_price_ww .a-offscreen
+20261204T205647-d5f2d2,3,2,2026-12-05T02:26:47+0530,2026-12-05,ok,200.0,91200.0,json-ld,stored via json-ld
+20261204T205647-d5f2d2,6,2,2026-12-05T02:26:47+0530,2026-12-05,site_error,200.0,,,retailer error page (e.g. Flipkart E002); will retry next run
+20261204T205647-d5f2d2,4,1,2026-12-05T02:26:47+0530,2026-12-05,rejected,200.0,,,no price found by structured data or selectors
+20261204T205647-d5f2d2,4,2,2026-12-05T02:26:47+0530,2026-12-05,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261204T205647-d5f2d2,5,2,2026-12-05T02:26:47+0530,2026-12-05,ok,200.0,19990.0,json-ld,stored via json-ld
+20261205T075554-178054,1,1,2026-12-05T13:25:54+0530,2026-12-05,rejected,200.0,,,no price found by structured data or selectors
+20261205T075554-178054,1,2,2026-12-05T13:25:54+0530,2026-12-05,ok,200.0,59900.0,json-ld,stored via json-ld
+20261205T075554-178054,2,1,2026-12-05T13:25:54+0530,2026-12-05,ok,200.0,76990.0,css:#tp_price_block_total_price_ww .a-offscreen,stored via css:#tp_price_block_total_price_ww .a-offscreen
+20261205T075554-178054,2,2,2026-12-05T13:25:54+0530,2026-12-05,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261205T075554-178054,3,1,2026-12-05T13:25:54+0530,2026-12-05,ok,200.0,94900.0,css:#tp_price_block_total_price_ww .a-offscreen,stored via css:#tp_price_block_total_price_ww .a-offscreen
+20261205T075554-178054,3,2,2026-12-05T13:25:54+0530,2026-12-05,ok,200.0,91200.0,json-ld,stored via json-ld
+20261205T075554-178054,6,2,2026-12-05T13:25:54+0530,2026-12-05,site_error,200.0,,,retailer error page (e.g. Flipkart E002); will retry next run
+20261205T075554-178054,4,1,2026-12-05T13:25:54+0530,2026-12-05,rejected,200.0,,,no price found by structured data or selectors
+20261205T075554-178054,4,2,2026-12-05T13:25:54+0530,2026-12-05,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261205T075554-178054,5,2,2026-12-05T13:25:54+0530,2026-12-05,ok,200.0,19990.0,json-ld,stored via json-ld

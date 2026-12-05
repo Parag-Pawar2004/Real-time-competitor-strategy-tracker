@@ -1,7 +1,7 @@
 model,source,consecutive_failures,from_run,to_run,statuses
-Galaxy S25,Flipkart,5,2026-12-03T18:37:20+0530,2026-12-04T13:29:28+0530,"rejected,site_error,throttled"
-MacBook Air M4,Amazon,5,2026-12-03T18:37:20+0530,2026-12-04T13:29:28+0530,throttled
-iPhone 15,Amazon,5,2026-12-03T18:37:20+0530,2026-12-04T13:29:28+0530,"blocked,throttled"
+Galaxy S25,Flipkart,7,2026-12-03T18:37:20+0530,2026-12-05T13:25:54+0530,"rejected,site_error,throttled"
+MacBook Air M4,Amazon,7,2026-12-03T18:37:20+0530,2026-12-05T13:25:54+0530,"throttled,rejected"
+iPhone 15,Amazon,7,2026-12-03T18:37:20+0530,2026-12-05T13:25:54+0530,"blocked,throttled,rejected"
 iPhone 16,Amazon,5,2026-12-03T18:37:20+0530,2026-12-04T13:29:28+0530,throttled
 iPhone 17,Amazon,5,2026-12-03T18:37:20+0530,2026-12-04T13:29:28+0530,throttled
 AirPods Pro 2,Flipkart,1,2026-12-04T13:29:28+0530,2026-12-04T13:29:28+0530,throttled
