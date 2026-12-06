@@ -1,13 +1,18 @@
 category,model,source,date,price,previous_price,change,change_pct
 Earbuds,AirPods Pro 2,Flipkart,2026-12-03,19990.0,,,
 Earbuds,AirPods Pro 2,Flipkart,2026-12-05,19990.0,19990.0,0.0,0.0
+Earbuds,AirPods Pro 2,Flipkart,2026-12-06,19990.0,19990.0,0.0,0.0
 Laptop,MacBook Air M4,Flipkart,2026-12-03,97900.0,,,
 Laptop,MacBook Air M4,Flipkart,2026-12-05,97900.0,97900.0,0.0,0.0
+Laptop,MacBook Air M4,Flipkart,2026-12-06,97900.0,97900.0,0.0,0.0
 Smartphone,iPhone 15,Flipkart,2026-12-03,59900.0,,,
 Smartphone,iPhone 15,Flipkart,2026-12-05,59900.0,59900.0,0.0,0.0
+Smartphone,iPhone 15,Flipkart,2026-12-06,59900.0,59900.0,0.0,0.0
 Smartphone,iPhone 16,Amazon,2026-12-05,76990.0,,,
 Smartphone,iPhone 16,Flipkart,2026-12-03,69900.0,,,
 Smartphone,iPhone 16,Flipkart,2026-12-05,69900.0,69900.0,0.0,0.0
+Smartphone,iPhone 16,Flipkart,2026-12-06,69900.0,69900.0,0.0,0.0
 Smartphone,iPhone 17,Amazon,2026-12-05,94900.0,,,
 Smartphone,iPhone 17,Flipkart,2026-12-03,89100.0,,,
 Smartphone,iPhone 17,Flipkart,2026-12-05,91200.0,89100.0,2100.0,2.36
+Smartphone,iPhone 17,Flipkart,2026-12-06,91200.0,91200.0,0.0,0.0

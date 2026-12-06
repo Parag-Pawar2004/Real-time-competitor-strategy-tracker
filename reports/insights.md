@@ -1,8 +1,8 @@
 # Pricing insights
 
-Built from **2 day(s)** of real prices scraped from Amazon.in and Flipkart (7 listings). Regenerated daily by the analytics workflow.
+Built from **3 day(s)** of real prices scraped from Amazon.in and Flipkart (7 listings). Regenerated daily by the analytics workflow.
 
-> Trend findings unlock at 7 days of data (29% there). Snapshot findings below.
+> Trend findings unlock at 7 days of data (43% there). Snapshot findings below.
 
 ## Key findings
 
