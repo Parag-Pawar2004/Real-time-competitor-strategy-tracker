@@ -89,3 +89,23 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261206T074135-104a08,4,1,2026-12-06T13:11:35+0530,2026-12-06,throttled,,,,host asked us to slow down earlier in this run
 20261206T074135-104a08,4,2,2026-12-06T13:11:35+0530,2026-12-06,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
 20261206T074135-104a08,5,2,2026-12-06T13:11:35+0530,2026-12-06,ok,200.0,19990.0,json-ld,stored via json-ld
+20261206T203739-25ebc8,1,1,2026-12-07T02:07:39+0530,2026-12-07,throttled,503.0,,,HTTP 503; skipping host until next run
+20261206T203739-25ebc8,1,2,2026-12-07T02:07:39+0530,2026-12-07,throttled,429.0,,,HTTP 429; skipping host until next run
+20261206T203739-25ebc8,2,1,2026-12-07T02:07:39+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261206T203739-25ebc8,2,2,2026-12-07T02:07:39+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261206T203739-25ebc8,3,1,2026-12-07T02:07:39+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261206T203739-25ebc8,3,2,2026-12-07T02:07:39+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261206T203739-25ebc8,6,2,2026-12-07T02:07:39+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261206T203739-25ebc8,4,1,2026-12-07T02:07:39+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261206T203739-25ebc8,4,2,2026-12-07T02:07:39+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261206T203739-25ebc8,5,2,2026-12-07T02:07:39+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261207T082407-9f15de,1,1,2026-12-07T13:54:07+0530,2026-12-07,throttled,503.0,,,HTTP 503; skipping host until next run
+20261207T082407-9f15de,1,2,2026-12-07T13:54:07+0530,2026-12-07,throttled,429.0,,,HTTP 429; skipping host until next run
+20261207T082407-9f15de,2,1,2026-12-07T13:54:07+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261207T082407-9f15de,2,2,2026-12-07T13:54:07+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261207T082407-9f15de,3,1,2026-12-07T13:54:07+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261207T082407-9f15de,3,2,2026-12-07T13:54:07+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261207T082407-9f15de,6,2,2026-12-07T13:54:07+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261207T082407-9f15de,4,1,2026-12-07T13:54:07+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261207T082407-9f15de,4,2,2026-12-07T13:54:07+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run
+20261207T082407-9f15de,5,2,2026-12-07T13:54:07+0530,2026-12-07,throttled,,,,host asked us to slow down earlier in this run

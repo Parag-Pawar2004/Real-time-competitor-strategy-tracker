@@ -19,7 +19,7 @@ Each query answers one business question against the star-schema warehouse (`ana
 | [13](#13_weekday_pattern) | Do prices differ by day of week? | each day's price indexed to its listing's mean, then averaged by weekday. | 3 |
 | [14](#14_category_price_index) | How have prices moved per category since tracking began (first day = 100)? | FIRST_VALUE() to index each listing, then averaging across listings in a category. | 9 |
 | [15](#15_collection_success_by_retailer) | How reliable is collection per retailer, and what goes wrong when it fails? | grouped percentages plus a correlated breakdown by status. | 8 |
-| [16](#16_failure_streaks) | What are the longest runs of consecutive failed fetches per listing? | gaps-and-islands (difference of two ROW_NUMBER sequences). | 12 |
+| [16](#16_failure_streaks) | What are the longest runs of consecutive failed fetches per listing? | gaps-and-islands (difference of two ROW_NUMBER sequences). | 17 |
 | [17](#17_review_rating_distribution) | How are review star ratings distributed per product, and what share is 4 stars or above? | conditional aggregation across rating buckets. | 5 |
 | [18](#18_review_velocity_vs_price) | Do listings gain ratings faster on days their price is lower? | LAG() on two measures, then bucketed comparison. | 6 |
 
@@ -523,14 +523,14 @@ ORDER BY s.source, attempts DESC;
 
 | source   | status     |   attempts |   pct_of_retailer |
 |:---------|:-----------|-----------:|------------------:|
-| Amazon   | throttled  |         22 |              61.1 |
-| Amazon   | blocked    |          6 |              16.7 |
-| Amazon   | ok         |          4 |              11.1 |
-| Amazon   | rejected   |          4 |              11.1 |
-| Flipkart | ok         |         40 |              74.1 |
-| Flipkart | site_error |          6 |              11.1 |
-| Flipkart | throttled  |          6 |              11.1 |
-| Flipkart | rejected   |          2 |               3.7 |
+| Amazon   | throttled  |         30 |              68.2 |
+| Amazon   | blocked    |          6 |              13.6 |
+| Amazon   | ok         |          4 |               9.1 |
+| Amazon   | rejected   |          4 |               9.1 |
+| Flipkart | ok         |         40 |              60.6 |
+| Flipkart | throttled  |         18 |              27.3 |
+| Flipkart | site_error |          6 |               9.1 |
+| Flipkart | rejected   |          2 |               3   |
 
 <a id="16_failure_streaks"></a>
 ## 16. What are the longest runs of consecutive failed fetches per listing?
@@ -566,18 +566,18 @@ LIMIT 20;
 
 | model          | source   |   consecutive_failures | from_run                 | to_run                   | statuses                      |
 |:---------------|:---------|-----------------------:|:-------------------------|:-------------------------|:------------------------------|
-| Galaxy S25     | Flipkart |                      9 | 2026-12-03T18:37:20+0530 | 2026-12-06T13:11:35+0530 | rejected,site_error,throttled |
-| MacBook Air M4 | Amazon   |                      9 | 2026-12-03T18:37:20+0530 | 2026-12-06T13:11:35+0530 | throttled,rejected            |
-| iPhone 15      | Amazon   |                      9 | 2026-12-03T18:37:20+0530 | 2026-12-06T13:11:35+0530 | blocked,throttled,rejected    |
+| Galaxy S25     | Flipkart |                     11 | 2026-12-03T18:37:20+0530 | 2026-12-07T13:54:07+0530 | rejected,site_error,throttled |
+| MacBook Air M4 | Amazon   |                     11 | 2026-12-03T18:37:20+0530 | 2026-12-07T13:54:07+0530 | throttled,rejected            |
+| iPhone 15      | Amazon   |                     11 | 2026-12-03T18:37:20+0530 | 2026-12-07T13:54:07+0530 | blocked,throttled,rejected    |
 | iPhone 16      | Amazon   |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
 | iPhone 17      | Amazon   |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
-| iPhone 16      | Amazon   |                      2 | 2026-12-06T02:06:15+0530 | 2026-12-06T13:11:35+0530 | throttled                     |
-| iPhone 17      | Amazon   |                      2 | 2026-12-06T02:06:15+0530 | 2026-12-06T13:11:35+0530 | throttled                     |
-| AirPods Pro 2  | Flipkart |                      1 | 2026-12-04T13:29:28+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
-| MacBook Air M4 | Flipkart |                      1 | 2026-12-04T13:29:28+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
-| iPhone 15      | Flipkart |                      1 | 2026-12-04T13:29:28+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
+| iPhone 16      | Amazon   |                      4 | 2026-12-06T02:06:15+0530 | 2026-12-07T13:54:07+0530 | throttled                     |
+| iPhone 17      | Amazon   |                      4 | 2026-12-06T02:06:15+0530 | 2026-12-07T13:54:07+0530 | throttled                     |
+| AirPods Pro 2  | Flipkart |                      2 | 2026-12-07T02:07:39+0530 | 2026-12-07T13:54:07+0530 | throttled                     |
+| MacBook Air M4 | Flipkart |                      2 | 2026-12-07T02:07:39+0530 | 2026-12-07T13:54:07+0530 | throttled                     |
+| iPhone 15      | Flipkart |                      2 | 2026-12-07T02:07:39+0530 | 2026-12-07T13:54:07+0530 | throttled                     |
 
-_Showing 10 of 12 rows._
+_Showing 10 of 17 rows._
 
 <a id="17_review_rating_distribution"></a>
 ## 17. How are review star ratings distributed per product, and what share is 4 stars or above?
