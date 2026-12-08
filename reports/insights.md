@@ -1,8 +1,8 @@
 # Pricing insights
 
-Built from **3 day(s)** of real prices scraped from Amazon.in and Flipkart (7 listings). Regenerated daily by the analytics workflow.
+Built from **4 day(s)** of real prices scraped from Amazon.in and Flipkart (7 listings). Regenerated daily by the analytics workflow.
 
-> Trend findings unlock at 7 days of data (43% there). Snapshot findings below.
+> Trend findings unlock at 7 days of data (57% there). Snapshot findings below.
 
 ## Key findings
 
@@ -10,7 +10,7 @@ Built from **3 day(s)** of real prices scraped from Amazon.in and Flipkart (7 li
 Evidence: Latest observed day, listings where the retailer shows an MRP.  
 Recommendation: Use discount depth, not list price, when comparing promotional intensity between categories.
 
-**2. Offers (bank/exchange-linked 'Buy at' prices) cut a further 4.9% on average across 5 listings, up to 5.1%.**  
+**2. Offers (bank/exchange-linked 'Buy at' prices) cut a further 4.7% on average across 5 listings, up to 5.0%.**  
 Evidence: Difference between the listed price and the 'Buy at' price on each product page.  
 Recommendation: Track the offer price as its own series: retailers compete on offers while keeping list prices fixed.
 
@@ -31,12 +31,12 @@ Recommendation: Match the cheaper retailer only where the gap exceeds the typica
 | category   | model          | source   |   price |   mrp |   offer_price |   discount_pct |   rating | in_stock   |
 |:-----------|:---------------|:---------|--------:|------:|--------------:|---------------:|---------:|:-----------|
 | Earbuds    | AirPods Pro 2  | Flipkart |   19990 | 23900 |         18990 |           16.4 |      4.6 | True       |
-| Laptop     | MacBook Air M4 | Flipkart |   97900 | 97900 |         92900 |            0   |      4.7 | False      |
+| Laptop     | MacBook Air M4 | Flipkart |   97900 | 97900 |         93900 |            0   |      4.7 | False      |
 | Smartphone | iPhone 15      | Flipkart |   59900 |   nan |         56905 |          nan   |      4.6 | True       |
 | Smartphone | iPhone 16      | Amazon   |   76990 | 89900 |           nan |           14.4 |      4.5 | True       |
 | Smartphone | iPhone 16      | Flipkart |   69900 |   nan |         66405 |          nan   |      4.6 | False      |
 | Smartphone | iPhone 17      | Amazon   |   94900 | 99900 |           nan |            5   |      4.7 | True       |
-| Smartphone | iPhone 17      | Flipkart |   91200 | 99900 |         87200 |            8.7 |      4.6 | True       |
+| Smartphone | iPhone 17      | Flipkart |   93100 | 99900 |         89100 |            6.8 |      4.6 | True       |
 
 ## Price history
 
