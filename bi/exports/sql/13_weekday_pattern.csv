@@ -1,6 +1,7 @@
 day_of_week,day_name,observations,avg_price_index
-1,Tue,5,100.28
-2,Wed,5,100.28
-3,Thu,10,99.85
-5,Sat,7,99.91
-6,Sun,5,99.87
+1,Tue,5,100.37
+2,Wed,5,100.37
+3,Thu,10,99.93
+4,Fri,6,99.58
+5,Sat,7,99.97
+6,Sun,5,99.95
