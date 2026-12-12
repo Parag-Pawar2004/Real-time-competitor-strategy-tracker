@@ -169,3 +169,13 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261211T151601-01fb69,4,1,2026-12-11T20:46:01+0530,2026-12-11,rejected,200.0,,,no price found by structured data or selectors
 20261211T151601-01fb69,4,2,2026-12-11T20:46:01+0530,2026-12-11,throttled,,,,host asked us to slow down earlier in this run
 20261211T151601-01fb69,5,2,2026-12-11T20:46:01+0530,2026-12-11,throttled,,,,host asked us to slow down earlier in this run
+20261212T094150-866cc2,1,1,2026-12-12T15:11:50+0530,2026-12-12,blocked,200.0,,,bot challenge page; backing off until next run
+20261212T094150-866cc2,1,2,2026-12-12T15:11:50+0530,2026-12-12,throttled,429.0,,,HTTP 429; skipping host until next run
+20261212T094150-866cc2,2,1,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run
+20261212T094150-866cc2,2,2,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run
+20261212T094150-866cc2,3,1,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run
+20261212T094150-866cc2,3,2,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run
+20261212T094150-866cc2,6,2,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run
+20261212T094150-866cc2,4,1,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run
+20261212T094150-866cc2,4,2,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run
+20261212T094150-866cc2,5,2,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run

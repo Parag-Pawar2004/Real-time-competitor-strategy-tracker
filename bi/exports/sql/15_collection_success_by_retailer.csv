@@ -1,9 +1,9 @@
 source,status,attempts,pct_of_retailer
-Amazon,throttled,42,61.8
-Amazon,blocked,10,14.7
-Amazon,rejected,10,14.7
-Amazon,ok,6,8.8
-Flipkart,ok,65,63.7
-Flipkart,throttled,24,23.5
-Flipkart,site_error,11,10.8
-Flipkart,rejected,2,2.0
+Amazon,throttled,45,62.5
+Amazon,blocked,11,15.3
+Amazon,rejected,10,13.9
+Amazon,ok,6,8.3
+Flipkart,ok,65,60.2
+Flipkart,throttled,30,27.8
+Flipkart,site_error,11,10.2
+Flipkart,rejected,2,1.9
