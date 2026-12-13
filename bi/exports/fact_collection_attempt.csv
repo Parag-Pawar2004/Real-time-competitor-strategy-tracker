@@ -179,3 +179,13 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261212T094150-866cc2,4,1,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run
 20261212T094150-866cc2,4,2,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run
 20261212T094150-866cc2,5,2,2026-12-12T15:11:50+0530,2026-12-12,throttled,,,,host asked us to slow down earlier in this run
+20261213T043425-f7289f,1,1,2026-12-13T10:04:25+0530,2026-12-13,throttled,503.0,,,HTTP 503; skipping host until next run
+20261213T043425-f7289f,1,2,2026-12-13T10:04:25+0530,2026-12-13,throttled,429.0,,,HTTP 429; skipping host until next run
+20261213T043425-f7289f,2,1,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run
+20261213T043425-f7289f,2,2,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run
+20261213T043425-f7289f,3,1,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run
+20261213T043425-f7289f,3,2,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run
+20261213T043425-f7289f,6,2,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run
+20261213T043425-f7289f,4,1,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run
+20261213T043425-f7289f,4,2,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run
+20261213T043425-f7289f,5,2,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run

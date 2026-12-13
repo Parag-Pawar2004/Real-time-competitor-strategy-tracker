@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-12T18:56:04+00:00",
+ "generated_at": "2026-12-13T18:27:47+00:00",
  "data": {
   "fingerprint": {
    "observations.csv": "075a76a47e7c1268",
-   "runs.csv": "c23aed858b3a6ab8",
+   "runs.csv": "7aced8f36ec0e92b",
    "reviews.csv": "15e5981972d94ec6"
   },
   "days": 7,
@@ -13,38 +13,38 @@
   "readings": 71,
   "reviews": 18
  },
- "git_commit": "f4b6943",
+ "git_commit": "524e245",
  "timings_seconds": {
-  "warehouse": 0.1,
-  "sql": 0.07,
-  "quality": 0.05,
-  "insights": 0.79,
-  "forecasting": 0.03,
+  "warehouse": 0.07,
+  "sql": 0.05,
+  "quality": 0.04,
+  "insights": 0.59,
+  "forecasting": 0.02,
   "explainability": 0,
-  "elasticity": 1.24,
-  "events": 0.32,
+  "elasticity": 0.71,
+  "events": 0.19,
   "nlp": 0.0
  },
  "modules": {
   "quality": {
    "status": "ready",
-   "score": 61,
-   "as_of": "2026-12-12T15:11:50+05:30",
-   "runs": 18,
+   "score": 50,
+   "as_of": "2026-12-13T10:04:25+05:30",
+   "runs": 19,
    "first_run": "2026-12-03T18:37:20+05:30",
    "accepted_readings": 71,
    "checks": [
     {
      "check": "Collection success rate",
      "status": "fail",
-     "detail": "39% of 180 page fetches produced an accepted price.",
-     "value": 0.394
+     "detail": "37% of 190 page fetches produced an accepted price.",
+     "value": 0.374
     },
     {
      "check": "Blocking / throttling",
-     "status": "warn",
-     "detail": "48% of fetches were challenged, throttled or disallowed by robots.txt.",
-     "value": 0.478
+     "status": "fail",
+     "detail": "51% of fetches were challenged, throttled or disallowed by robots.txt.",
+     "value": 0.505
     },
     {
      "check": "Validation rejections",
@@ -54,9 +54,9 @@
     },
     {
      "check": "Freshness",
-     "status": "warn",
-     "detail": "9 of 10 targets have no accepted reading in 24 h: AirPods Pro 2 (Flipkart), Galaxy S25 (Flipkart), MacBook Air M4 (Amazon), MacBook Air M4 (Flipkart), iPhone 15 (Amazon), iPhone 15 (Flipkart), iPhone 16 (Flipkart), iPhone 17 (Amazon), iPhone 17 (Flipkart)",
-     "value": 9
+     "status": "fail",
+     "detail": "10 of 10 targets have no accepted reading in 24 h: AirPods Pro 2 (Flipkart), Galaxy S25 (Flipkart), MacBook Air M4 (Amazon), MacBook Air M4 (Flipkart), iPhone 15 (Amazon), iPhone 15 (Flipkart), iPhone 16 (Amazon), iPhone 16 (Flipkart), iPhone 17 (Amazon), iPhone 17 (Flipkart)",
+     "value": 10
     },
     {
      "check": "Scraper drift",
@@ -94,32 +94,32 @@
      "category": "Earbuds",
      "model": "AirPods Pro 2",
      "source": "Flipkart",
-     "attempts": 18,
+     "attempts": 19,
      "stored": 13,
-     "success_rate": 0.722,
-     "failure_streak": 2,
+     "success_rate": 0.684,
+     "failure_streak": 3,
      "last_ok": "2026-12-11T04:25:09+05:30",
-     "hours_since_ok": 34.8,
+     "hours_since_ok": 53.7,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
       "ok": 13,
-      "throttled": 5
+      "throttled": 6
      }
     },
     {
      "category": "Smartphone",
      "model": "Galaxy S25",
      "source": "Flipkart",
-     "attempts": 18,
+     "attempts": 19,
      "stored": 0,
      "success_rate": 0.0,
-     "failure_streak": 18,
+     "failure_streak": 19,
      "last_ok": null,
      "hours_since_ok": null,
      "top_failure": "site_error: retailer error page (e.g. Flipkart E002); will retry next run",
      "status_counts": {
       "site_error": 11,
-      "throttled": 5,
+      "throttled": 6,
       "rejected": 2
      }
     },
@@ -127,15 +127,15 @@
      "category": "Laptop",
      "model": "MacBook Air M4",
      "source": "Amazon",
-     "attempts": 18,
+     "attempts": 19,
      "stored": 0,
      "success_rate": 0.0,
-     "failure_streak": 18,
+     "failure_streak": 19,
      "last_ok": null,
      "hours_since_ok": null,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "throttled": 14,
+      "throttled": 15,
       "rejected": 4
      }
     },
@@ -143,64 +143,64 @@
      "category": "Laptop",
      "model": "MacBook Air M4",
      "source": "Flipkart",
-     "attempts": 18,
+     "attempts": 19,
      "stored": 13,
-     "success_rate": 0.722,
-     "failure_streak": 2,
+     "success_rate": 0.684,
+     "failure_streak": 3,
      "last_ok": "2026-12-11T04:25:09+05:30",
-     "hours_since_ok": 34.8,
+     "hours_since_ok": 53.7,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
       "ok": 13,
-      "throttled": 5
+      "throttled": 6
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 15",
      "source": "Amazon",
-     "attempts": 18,
+     "attempts": 19,
      "stored": 0,
      "success_rate": 0.0,
-     "failure_streak": 18,
+     "failure_streak": 19,
      "last_ok": null,
      "hours_since_ok": null,
      "top_failure": "blocked: bot challenge page; backing off until next run",
      "status_counts": {
       "blocked": 11,
-      "rejected": 4,
-      "throttled": 3
+      "throttled": 4,
+      "rejected": 4
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 15",
      "source": "Flipkart",
-     "attempts": 18,
+     "attempts": 19,
      "stored": 13,
-     "success_rate": 0.722,
-     "failure_streak": 2,
+     "success_rate": 0.684,
+     "failure_streak": 3,
      "last_ok": "2026-12-11T04:25:09+05:30",
-     "hours_since_ok": 34.8,
+     "hours_since_ok": 53.7,
      "top_failure": "throttled: HTTP 429; skipping host until next run",
      "status_counts": {
       "ok": 13,
-      "throttled": 5
+      "throttled": 6
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 16",
      "source": "Amazon",
-     "attempts": 18,
+     "attempts": 19,
      "stored": 4,
-     "success_rate": 0.222,
-     "failure_streak": 1,
+     "success_rate": 0.211,
+     "failure_streak": 2,
      "last_ok": "2026-12-11T20:46:01+05:30",
-     "hours_since_ok": 18.4,
+     "hours_since_ok": 37.3,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "throttled": 14,
+      "throttled": 15,
       "ok": 4
      }
     },
@@ -208,31 +208,31 @@
      "category": "Smartphone",
      "model": "iPhone 16",
      "source": "Flipkart",
-     "attempts": 18,
+     "attempts": 19,
      "stored": 13,
-     "success_rate": 0.722,
-     "failure_streak": 2,
+     "success_rate": 0.684,
+     "failure_streak": 3,
      "last_ok": "2026-12-11T04:25:09+05:30",
-     "hours_since_ok": 34.8,
+     "hours_since_ok": 53.7,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
       "ok": 13,
-      "throttled": 5
+      "throttled": 6
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 17",
      "source": "Amazon",
-     "attempts": 18,
+     "attempts": 19,
      "stored": 2,
-     "success_rate": 0.111,
-     "failure_streak": 11,
+     "success_rate": 0.105,
+     "failure_streak": 12,
      "last_ok": "2026-12-05T13:25:54+05:30",
-     "hours_since_ok": 169.8,
+     "hours_since_ok": 188.6,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "throttled": 14,
+      "throttled": 15,
       "ok": 2,
       "rejected": 2
      }
@@ -241,16 +241,16 @@
      "category": "Smartphone",
      "model": "iPhone 17",
      "source": "Flipkart",
-     "attempts": 18,
+     "attempts": 19,
      "stored": 13,
-     "success_rate": 0.722,
-     "failure_streak": 2,
+     "success_rate": 0.684,
+     "failure_streak": 3,
      "last_ok": "2026-12-11T04:25:09+05:30",
-     "hours_since_ok": 34.8,
+     "hours_since_ok": 53.7,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
       "ok": 13,
-      "throttled": 5
+      "throttled": 6
      }
     }
    ],
@@ -268,10 +268,10 @@
     },
     "current": {
      "method": "fixed product pages, structured data first",
-     "attempts": 180,
-     "accepted_share": 0.394,
+     "attempts": 190,
+     "accepted_share": 0.374,
      "status_counts": {
-      "throttled": 75,
+      "throttled": 85,
       "ok": 71,
       "rejected": 12,
       "blocked": 11,
@@ -606,10 +606,10 @@
    "tables": {
     "dim_product": 6,
     "dim_source": 2,
-    "dim_date": 10,
+    "dim_date": 11,
     "fact_price_reading": 71,
     "fact_daily_price": 53,
-    "fact_collection_attempt": 180,
+    "fact_collection_attempt": 190,
     "fact_review": 18
    }
   }
