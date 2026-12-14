@@ -189,3 +189,23 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261213T043425-f7289f,4,1,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run
 20261213T043425-f7289f,4,2,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run
 20261213T043425-f7289f,5,2,2026-12-13T10:04:25+0530,2026-12-13,throttled,,,,host asked us to slow down earlier in this run
+20261213T214723-bd994c,1,1,2026-12-14T03:17:23+0530,2026-12-14,throttled,503.0,,,HTTP 503; skipping host until next run
+20261213T214723-bd994c,1,2,2026-12-14T03:17:23+0530,2026-12-14,throttled,429.0,,,HTTP 429; skipping host until next run
+20261213T214723-bd994c,2,1,2026-12-14T03:17:23+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261213T214723-bd994c,2,2,2026-12-14T03:17:23+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261213T214723-bd994c,3,1,2026-12-14T03:17:23+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261213T214723-bd994c,3,2,2026-12-14T03:17:23+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261213T214723-bd994c,6,2,2026-12-14T03:17:23+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261213T214723-bd994c,4,1,2026-12-14T03:17:23+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261213T214723-bd994c,4,2,2026-12-14T03:17:23+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261213T214723-bd994c,5,2,2026-12-14T03:17:23+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261214T141851-5e1ede,1,1,2026-12-14T19:48:51+0530,2026-12-14,blocked,200.0,,,bot challenge page; backing off until next run
+20261214T141851-5e1ede,1,2,2026-12-14T19:48:51+0530,2026-12-14,ok,200.0,59900.0,json-ld,stored via json-ld
+20261214T141851-5e1ede,2,1,2026-12-14T19:48:51+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261214T141851-5e1ede,2,2,2026-12-14T19:48:51+0530,2026-12-14,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261214T141851-5e1ede,3,1,2026-12-14T19:48:51+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261214T141851-5e1ede,3,2,2026-12-14T19:48:51+0530,2026-12-14,ok,200.0,89100.0,json-ld,stored via json-ld
+20261214T141851-5e1ede,6,2,2026-12-14T19:48:51+0530,2026-12-14,site_error,200.0,,,retailer error page (e.g. Flipkart E002); will retry next run
+20261214T141851-5e1ede,4,1,2026-12-14T19:48:51+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
+20261214T141851-5e1ede,4,2,2026-12-14T19:48:51+0530,2026-12-14,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261214T141851-5e1ede,5,2,2026-12-14T19:48:51+0530,2026-12-14,ok,200.0,19990.0,json-ld,stored via json-ld
