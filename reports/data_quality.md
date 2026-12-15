@@ -1,11 +1,11 @@
 # Data-quality scorecard
 
-**Score: 56/100** · 21 collection runs since 2026-12-03 · 76 accepted readings · as of 2026-12-14T19:48 IST
+**Score: 56/100** · 22 collection runs since 2026-12-03 · 76 accepted readings · as of 2026-12-15T19:30 IST
 
 | Check | Result | Detail |
 |---|---|---|
-| Collection success rate | ❌ fail | 36% of 210 page fetches produced an accepted price. |
-| Blocking / throttling | ❌ fail | 52% of fetches were challenged, throttled or disallowed by robots.txt. |
+| Collection success rate | ❌ fail | 35% of 220 page fetches produced an accepted price. |
+| Blocking / throttling | ❌ fail | 55% of fetches were challenged, throttled or disallowed by robots.txt. |
 | Validation rejections | ⚠️ warn | 12 readings rejected by price band, title or jump checks (kept out of the data). |
 | Freshness | ⚠️ warn | 5 of 10 targets have no accepted reading in 24 h: Galaxy S25 (Flipkart), MacBook Air M4 (Amazon), iPhone 15 (Amazon), iPhone 16 (Amazon), iPhone 17 (Amazon) |
 | Scraper drift | ⚠️ warn | 5 targets have failed 4+ runs in a row; selectors or URLs may need updating. |
@@ -18,24 +18,24 @@
 
 | model          | source   |   attempts |   stored |   success_rate |   failure_streak |   hours_since_ok | top_failure                                                               |
 |:---------------|:---------|-----------:|---------:|---------------:|-----------------:|-----------------:|:--------------------------------------------------------------------------|
-| AirPods Pro 2  | Flipkart |         21 |       14 |          0.667 |                0 |              0   | throttled: host asked us to slow down earlier in this run                 |
-| Galaxy S25     | Flipkart |         21 |        0 |          0     |               21 |            nan   | site_error: retailer error page (e.g. Flipkart E002); will retry next run |
-| MacBook Air M4 | Amazon   |         21 |        0 |          0     |               21 |            nan   | throttled: host asked us to slow down earlier in this run                 |
-| MacBook Air M4 | Flipkart |         21 |       14 |          0.667 |                0 |              0   | throttled: host asked us to slow down earlier in this run                 |
-| iPhone 15      | Amazon   |         21 |        0 |          0     |               21 |            nan   | blocked: bot challenge page; backing off until next run                   |
-| iPhone 15      | Flipkart |         21 |       14 |          0.667 |                0 |              0   | throttled: HTTP 429; skipping host until next run                         |
-| iPhone 16      | Amazon   |         21 |        4 |          0.19  |                4 |             71   | throttled: host asked us to slow down earlier in this run                 |
-| iPhone 16      | Flipkart |         21 |       14 |          0.667 |                0 |              0   | throttled: host asked us to slow down earlier in this run                 |
-| iPhone 17      | Amazon   |         21 |        2 |          0.095 |               14 |            222.4 | throttled: host asked us to slow down earlier in this run                 |
-| iPhone 17      | Flipkart |         21 |       14 |          0.667 |                0 |              0   | throttled: host asked us to slow down earlier in this run                 |
+| AirPods Pro 2  | Flipkart |         22 |       14 |          0.636 |                1 |             23.7 | throttled: host asked us to slow down earlier in this run                 |
+| Galaxy S25     | Flipkart |         22 |        0 |          0     |               22 |            nan   | site_error: retailer error page (e.g. Flipkart E002); will retry next run |
+| MacBook Air M4 | Amazon   |         22 |        0 |          0     |               22 |            nan   | throttled: host asked us to slow down earlier in this run                 |
+| MacBook Air M4 | Flipkart |         22 |       14 |          0.636 |                1 |             23.7 | throttled: host asked us to slow down earlier in this run                 |
+| iPhone 15      | Amazon   |         22 |        0 |          0     |               22 |            nan   | blocked: bot challenge page; backing off until next run                   |
+| iPhone 15      | Flipkart |         22 |       14 |          0.636 |                1 |             23.7 | throttled: HTTP 429; skipping host until next run                         |
+| iPhone 16      | Amazon   |         22 |        4 |          0.182 |                5 |             94.7 | throttled: host asked us to slow down earlier in this run                 |
+| iPhone 16      | Flipkart |         22 |       14 |          0.636 |                1 |             23.7 | throttled: host asked us to slow down earlier in this run                 |
+| iPhone 17      | Amazon   |         22 |        2 |          0.091 |               15 |            246.1 | throttled: host asked us to slow down earlier in this run                 |
+| iPhone 17      | Flipkart |         22 |       14 |          0.636 |                1 |             23.7 | throttled: host asked us to slow down earlier in this run                 |
 
 ## Before and after: the original 2025 scraper vs now
 
 | | 2025 team scraper | Current collector |
 |---|---|---|
 | Method | search results pages | fixed product pages, structured data first |
-| Readings / attempts | 102 | 210 |
-| Accepted as valid | 45% | 36% |
+| Readings / attempts | 102 | 220 |
+| Accepted as valid | 45% | 34% |
 
 Why 2025 readings were rejected (same validation rules applied retroactively):
 

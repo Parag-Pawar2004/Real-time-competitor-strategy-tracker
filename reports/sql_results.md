@@ -532,14 +532,14 @@ ORDER BY s.source, attempts DESC;
 
 | source   | status     |   attempts |   pct_of_retailer |
 |:---------|:-----------|-----------:|------------------:|
-| Amazon   | throttled  |         56 |              66.7 |
-| Amazon   | blocked    |         12 |              14.3 |
-| Amazon   | rejected   |         10 |              11.9 |
-| Amazon   | ok         |          6 |               7.1 |
-| Flipkart | ok         |         70 |              55.6 |
-| Flipkart | throttled  |         42 |              33.3 |
-| Flipkart | site_error |         12 |               9.5 |
-| Flipkart | rejected   |          2 |               1.6 |
+| Amazon   | throttled  |         60 |              68.2 |
+| Amazon   | blocked    |         12 |              13.6 |
+| Amazon   | rejected   |         10 |              11.4 |
+| Amazon   | ok         |          6 |               6.8 |
+| Flipkart | ok         |         70 |              53   |
+| Flipkart | throttled  |         48 |              36.4 |
+| Flipkart | site_error |         12 |               9.1 |
+| Flipkart | rejected   |          2 |               1.5 |
 
 <a id="16_failure_streaks"></a>
 ## 16. What are the longest runs of consecutive failed fetches per listing?
@@ -575,16 +575,16 @@ LIMIT 20;
 
 | model          | source   |   consecutive_failures | from_run                 | to_run                   | statuses                      |
 |:---------------|:---------|-----------------------:|:-------------------------|:-------------------------|:------------------------------|
-| Galaxy S25     | Flipkart |                     21 | 2026-12-03T18:37:20+0530 | 2026-12-14T19:48:51+0530 | rejected,site_error,throttled |
-| MacBook Air M4 | Amazon   |                     21 | 2026-12-03T18:37:20+0530 | 2026-12-14T19:48:51+0530 | throttled,rejected            |
-| iPhone 15      | Amazon   |                     21 | 2026-12-03T18:37:20+0530 | 2026-12-14T19:48:51+0530 | blocked,throttled,rejected    |
-| iPhone 17      | Amazon   |                     14 | 2026-12-06T02:06:15+0530 | 2026-12-14T19:48:51+0530 | throttled,rejected            |
+| Galaxy S25     | Flipkart |                     22 | 2026-12-03T18:37:20+0530 | 2026-12-15T19:30:40+0530 | rejected,site_error,throttled |
+| MacBook Air M4 | Amazon   |                     22 | 2026-12-03T18:37:20+0530 | 2026-12-15T19:30:40+0530 | throttled,rejected            |
+| iPhone 15      | Amazon   |                     22 | 2026-12-03T18:37:20+0530 | 2026-12-15T19:30:40+0530 | blocked,throttled,rejected    |
+| iPhone 17      | Amazon   |                     15 | 2026-12-06T02:06:15+0530 | 2026-12-15T19:30:40+0530 | throttled,rejected            |
 | iPhone 16      | Amazon   |                      8 | 2026-12-06T02:06:15+0530 | 2026-12-10T08:43:01+0530 | throttled                     |
 | iPhone 16      | Amazon   |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
+| iPhone 16      | Amazon   |                      5 | 2026-12-12T15:11:50+0530 | 2026-12-15T19:30:40+0530 | throttled                     |
 | iPhone 17      | Amazon   |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
 | AirPods Pro 2  | Flipkart |                      4 | 2026-12-11T20:46:01+0530 | 2026-12-14T03:17:23+0530 | throttled                     |
 | MacBook Air M4 | Flipkart |                      4 | 2026-12-11T20:46:01+0530 | 2026-12-14T03:17:23+0530 | throttled                     |
-| iPhone 15      | Flipkart |                      4 | 2026-12-11T20:46:01+0530 | 2026-12-14T03:17:23+0530 | throttled                     |
 
 _Showing 10 of 20 rows._
 

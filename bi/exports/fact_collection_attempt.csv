@@ -209,3 +209,13 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261214T141851-5e1ede,4,1,2026-12-14T19:48:51+0530,2026-12-14,throttled,,,,host asked us to slow down earlier in this run
 20261214T141851-5e1ede,4,2,2026-12-14T19:48:51+0530,2026-12-14,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
 20261214T141851-5e1ede,5,2,2026-12-14T19:48:51+0530,2026-12-14,ok,200.0,19990.0,json-ld,stored via json-ld
+20261215T140040-ef3c6a,1,1,2026-12-15T19:30:40+0530,2026-12-15,throttled,503.0,,,HTTP 503; skipping host until next run
+20261215T140040-ef3c6a,1,2,2026-12-15T19:30:40+0530,2026-12-15,throttled,429.0,,,HTTP 429; skipping host until next run
+20261215T140040-ef3c6a,2,1,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
+20261215T140040-ef3c6a,2,2,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
+20261215T140040-ef3c6a,3,1,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
+20261215T140040-ef3c6a,3,2,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
+20261215T140040-ef3c6a,6,2,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
+20261215T140040-ef3c6a,4,1,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
+20261215T140040-ef3c6a,4,2,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
+20261215T140040-ef3c6a,5,2,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
