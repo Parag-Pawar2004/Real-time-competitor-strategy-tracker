@@ -219,3 +219,13 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261215T140040-ef3c6a,4,1,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
 20261215T140040-ef3c6a,4,2,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
 20261215T140040-ef3c6a,5,2,2026-12-15T19:30:40+0530,2026-12-15,throttled,,,,host asked us to slow down earlier in this run
+20261216T083925-2ab6fc,1,1,2026-12-16T14:09:25+0530,2026-12-16,blocked,200.0,,,bot challenge page; backing off until next run
+20261216T083925-2ab6fc,1,2,2026-12-16T14:09:25+0530,2026-12-16,ok,200.0,59900.0,json-ld,stored via json-ld
+20261216T083925-2ab6fc,2,1,2026-12-16T14:09:25+0530,2026-12-16,throttled,,,,host asked us to slow down earlier in this run
+20261216T083925-2ab6fc,2,2,2026-12-16T14:09:25+0530,2026-12-16,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261216T083925-2ab6fc,3,1,2026-12-16T14:09:25+0530,2026-12-16,throttled,,,,host asked us to slow down earlier in this run
+20261216T083925-2ab6fc,3,2,2026-12-16T14:09:25+0530,2026-12-16,ok,200.0,89100.0,json-ld,stored via json-ld
+20261216T083925-2ab6fc,6,2,2026-12-16T14:09:25+0530,2026-12-16,rejected,200.0,,,no price found by structured data or selectors
+20261216T083925-2ab6fc,4,1,2026-12-16T14:09:25+0530,2026-12-16,throttled,,,,host asked us to slow down earlier in this run
+20261216T083925-2ab6fc,4,2,2026-12-16T14:09:25+0530,2026-12-16,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261216T083925-2ab6fc,5,2,2026-12-16T14:09:25+0530,2026-12-16,ok,200.0,19990.0,json-ld,stored via json-ld
