@@ -13,3 +13,4 @@ date,year,month,month_name,iso_week,day_of_week,day_name,is_weekend,is_month_end
 2026-12-14,2026,12,Dec,51,0,Mon,0,0,,0
 2026-12-15,2026,12,Dec,51,1,Tue,0,0,,0
 2026-12-16,2026,12,Dec,51,2,Wed,0,0,,0
+2026-12-17,2026,12,Dec,51,3,Thu,0,0,,0

@@ -229,3 +229,23 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261216T083925-2ab6fc,4,1,2026-12-16T14:09:25+0530,2026-12-16,throttled,,,,host asked us to slow down earlier in this run
 20261216T083925-2ab6fc,4,2,2026-12-16T14:09:25+0530,2026-12-16,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
 20261216T083925-2ab6fc,5,2,2026-12-16T14:09:25+0530,2026-12-16,ok,200.0,19990.0,json-ld,stored via json-ld
+20261216T210918-ce5238,1,1,2026-12-17T02:39:18+0530,2026-12-17,rejected,200.0,73990.0,css:#tp_price_block_total_price_ww .a-offscreen,page title does not mention ['128']; URL may now point at another product
+20261216T210918-ce5238,1,2,2026-12-17T02:39:18+0530,2026-12-17,throttled,429.0,,,HTTP 429; skipping host until next run
+20261216T210918-ce5238,2,1,2026-12-17T02:39:18+0530,2026-12-17,ok,200.0,75900.0,css:#tp_price_block_total_price_ww .a-offscreen,stored via css:#tp_price_block_total_price_ww .a-offscreen
+20261216T210918-ce5238,2,2,2026-12-17T02:39:18+0530,2026-12-17,throttled,,,,host asked us to slow down earlier in this run
+20261216T210918-ce5238,3,1,2026-12-17T02:39:18+0530,2026-12-17,rejected,200.0,131989.0,css:#corePrice_feature_div .a-price .a-offscreen,page title does not mention ['256']; URL may now point at another product
+20261216T210918-ce5238,3,2,2026-12-17T02:39:18+0530,2026-12-17,throttled,,,,host asked us to slow down earlier in this run
+20261216T210918-ce5238,6,2,2026-12-17T02:39:18+0530,2026-12-17,throttled,,,,host asked us to slow down earlier in this run
+20261216T210918-ce5238,4,1,2026-12-17T02:39:18+0530,2026-12-17,rejected,200.0,,,no price found by structured data or selectors
+20261216T210918-ce5238,4,2,2026-12-17T02:39:18+0530,2026-12-17,throttled,,,,host asked us to slow down earlier in this run
+20261216T210918-ce5238,5,2,2026-12-17T02:39:18+0530,2026-12-17,throttled,,,,host asked us to slow down earlier in this run
+20261217T055912-9b2dc6,1,1,2026-12-17T11:29:12+0530,2026-12-17,blocked,200.0,,,bot challenge page; backing off until next run
+20261217T055912-9b2dc6,1,2,2026-12-17T11:29:12+0530,2026-12-17,ok,200.0,59900.0,json-ld,stored via json-ld
+20261217T055912-9b2dc6,2,1,2026-12-17T11:29:12+0530,2026-12-17,throttled,,,,host asked us to slow down earlier in this run
+20261217T055912-9b2dc6,2,2,2026-12-17T11:29:12+0530,2026-12-17,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261217T055912-9b2dc6,3,1,2026-12-17T11:29:12+0530,2026-12-17,throttled,,,,host asked us to slow down earlier in this run
+20261217T055912-9b2dc6,3,2,2026-12-17T11:29:12+0530,2026-12-17,ok,200.0,89100.0,json-ld,stored via json-ld
+20261217T055912-9b2dc6,6,2,2026-12-17T11:29:12+0530,2026-12-17,ok,200.0,79999.0,json-ld,stored via json-ld
+20261217T055912-9b2dc6,4,1,2026-12-17T11:29:12+0530,2026-12-17,throttled,,,,host asked us to slow down earlier in this run
+20261217T055912-9b2dc6,4,2,2026-12-17T11:29:12+0530,2026-12-17,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261217T055912-9b2dc6,5,2,2026-12-17T11:29:12+0530,2026-12-17,ok,200.0,19990.0,json-ld,stored via json-ld

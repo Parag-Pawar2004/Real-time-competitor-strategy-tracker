@@ -1,9 +1,10 @@
 model,source,price_move,days,avg_new_ratings_per_day
-AirPods Pro 2,Flipkart,unchanged,8,0.0
-MacBook Air M4,Flipkart,unchanged,8,0.0
-iPhone 15,Flipkart,unchanged,8,0.8
+AirPods Pro 2,Flipkart,unchanged,9,0.0
+MacBook Air M4,Flipkart,unchanged,9,0.0
+iPhone 15,Flipkart,unchanged,9,0.8
+iPhone 16,Amazon,price fell,1,23.0
 iPhone 16,Amazon,unchanged,1,56.0
 iPhone 16,Flipkart,unchanged,7,1.0
 iPhone 17,Flipkart,price fell,1,1.0
 iPhone 17,Flipkart,price rose,2,11.5
-iPhone 17,Flipkart,unchanged,5,7.8
+iPhone 17,Flipkart,unchanged,6,7.3

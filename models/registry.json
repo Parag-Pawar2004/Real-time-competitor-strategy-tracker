@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16T14:50:51+00:00",
-  "git_commit": "a07c560",
+  "updated_at": "2026-12-17T10:30:53+00:00",
+  "git_commit": "eecf995",
   "data_fingerprint": {
-    "observations.csv": "117533313251cca1",
-    "runs.csv": "d5e7dae94b54937d",
-    "reviews.csv": "c6b3895f77a2ef8a"
+    "observations.csv": "d74886fa03430291",
+    "runs.csv": "90a46dd282367781",
+    "reviews.csv": "58b51e5245d2fbf6"
   },
   "tracker": "registry only (mlflow failed: UnsupportedModelRegistryStoreURIException)",
   "modules": {
@@ -12,39 +12,39 @@
       "status": "ready",
       "headline": {
         "score": 56.0,
-        "runs": 23.0,
-        "accepted_readings": 81.0
+        "runs": 25.0,
+        "accepted_readings": 88.0
       }
     },
     "insights": {
       "status": "ready",
       "headline": {
-        "days": 9.0,
-        "listings": 7.0
+        "days": 10.0,
+        "listings": 8.0
       }
     },
     "forecasting": {
       "status": "collecting",
       "headline": {
-        "progress_have": 9.0,
+        "progress_have": 10.0,
         "progress_need": 45.0,
-        "progress_pct": 20.0
+        "progress_pct": 22.2
       }
     },
     "explainability": {
       "status": "collecting",
       "headline": {
-        "progress_have": 9.0,
+        "progress_have": 10.0,
         "progress_need": 45.0,
-        "progress_pct": 20.0
+        "progress_pct": 22.2
       }
     },
     "elasticity": {
       "status": "collecting",
       "headline": {
-        "progress_have": 9.0,
+        "progress_have": 10.0,
         "progress_need": 30.0,
-        "progress_pct": 30.0
+        "progress_pct": 33.3
       }
     },
     "events": {
@@ -52,11 +52,13 @@
       "headline": {}
     },
     "nlp": {
-      "status": "collecting",
+      "status": "ready",
       "headline": {
-        "progress_have": 19.0,
-        "progress_need": 20.0,
-        "progress_pct": 95.0
+        "reviews": 22.0,
+        "overall_sentiment": 0.787,
+        "share_positive": 0.955,
+        "share_negative": 0.0,
+        "rating_sentiment_correlation": 0.367
       }
     },
     "sql": {
