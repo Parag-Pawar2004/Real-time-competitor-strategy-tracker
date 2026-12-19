@@ -12,7 +12,7 @@ Every module below runs on the scraped data in `data/real/` only. Modules that n
 
 ## 3. Price elasticity and pricing simulation
 
-> **Collecting data.** Needs 30 days of real data for a price-elasticity estimate; has 11. `████░░░░░░` 37%
+> **Collecting data.** Needs 30 days of real data for a price-elasticity estimate; has 12. `████░░░░░░` 40%
 
 ## 4. Price-drop events
 
@@ -20,7 +20,7 @@ Every module below runs on the scraped data in `data/real/` only. Modules that n
 
 **Drop prediction (next 7 days):**
 
-> **Collecting data.** The prediction model needs 30 days and 8 drop events; has 11 days and 0 events. `░░░░░░░░░░` 0%
+> **Collecting data.** The prediction model needs 30 days and 8 drop events; has 12 days and 0 events. `░░░░░░░░░░` 0%
 
 ## 5. Review sentiment and topics
 

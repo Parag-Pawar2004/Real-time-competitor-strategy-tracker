@@ -279,3 +279,33 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261218T053008-245f9e,4,1,2026-12-18T11:00:08+0530,2026-12-18,throttled,,,,host asked us to slow down earlier in this run
 20261218T053008-245f9e,4,2,2026-12-18T11:00:08+0530,2026-12-18,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
 20261218T053008-245f9e,5,2,2026-12-18T11:00:08+0530,2026-12-18,ok,200.0,19990.0,json-ld,stored via json-ld
+20261218T125401-cca534,1,1,2026-12-18T18:24:01+0530,2026-12-18,blocked,200.0,,,bot challenge page; backing off until next run
+20261218T125401-cca534,1,2,2026-12-18T18:24:01+0530,2026-12-18,ok,200.0,59900.0,json-ld,stored via json-ld
+20261218T125401-cca534,2,1,2026-12-18T18:24:01+0530,2026-12-18,throttled,,,,host asked us to slow down earlier in this run
+20261218T125401-cca534,2,2,2026-12-18T18:24:01+0530,2026-12-18,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261218T125401-cca534,3,1,2026-12-18T18:24:01+0530,2026-12-18,throttled,,,,host asked us to slow down earlier in this run
+20261218T125401-cca534,3,2,2026-12-18T18:24:01+0530,2026-12-18,ok,200.0,89100.0,json-ld,stored via json-ld
+20261218T125401-cca534,6,2,2026-12-18T18:24:01+0530,2026-12-18,ok,200.0,79999.0,json-ld,stored via json-ld
+20261218T125401-cca534,4,1,2026-12-18T18:24:01+0530,2026-12-18,throttled,,,,host asked us to slow down earlier in this run
+20261218T125401-cca534,4,2,2026-12-18T18:24:01+0530,2026-12-18,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261218T125401-cca534,5,2,2026-12-18T18:24:01+0530,2026-12-18,ok,200.0,19990.0,json-ld,stored via json-ld
+20261218T220523-4b2a57,1,1,2026-12-19T03:35:23+0530,2026-12-19,rejected,200.0,73990.0,css:#tp_price_block_total_price_ww .a-offscreen,page title does not mention ['128']; URL may now point at another product
+20261218T220523-4b2a57,1,2,2026-12-19T03:35:23+0530,2026-12-19,throttled,429.0,,,HTTP 429; skipping host until next run
+20261218T220523-4b2a57,2,1,2026-12-19T03:35:23+0530,2026-12-19,ok,200.0,75900.0,css:#tp_price_block_total_price_ww .a-offscreen,stored via css:#tp_price_block_total_price_ww .a-offscreen
+20261218T220523-4b2a57,2,2,2026-12-19T03:35:23+0530,2026-12-19,throttled,,,,host asked us to slow down earlier in this run
+20261218T220523-4b2a57,3,1,2026-12-19T03:35:23+0530,2026-12-19,rejected,200.0,131989.0,css:#corePrice_feature_div .a-price .a-offscreen,page title does not mention ['256']; URL may now point at another product
+20261218T220523-4b2a57,3,2,2026-12-19T03:35:23+0530,2026-12-19,throttled,,,,host asked us to slow down earlier in this run
+20261218T220523-4b2a57,6,2,2026-12-19T03:35:23+0530,2026-12-19,throttled,,,,host asked us to slow down earlier in this run
+20261218T220523-4b2a57,4,1,2026-12-19T03:35:23+0530,2026-12-19,rejected,200.0,,,no price found by structured data or selectors
+20261218T220523-4b2a57,4,2,2026-12-19T03:35:23+0530,2026-12-19,throttled,,,,host asked us to slow down earlier in this run
+20261218T220523-4b2a57,5,2,2026-12-19T03:35:23+0530,2026-12-19,throttled,,,,host asked us to slow down earlier in this run
+20261219T052125-0d5936,1,1,2026-12-19T10:51:25+0530,2026-12-19,rejected,200.0,73990.0,css:#tp_price_block_total_price_ww .a-offscreen,page title does not mention ['128']; URL may now point at another product
+20261219T052125-0d5936,1,2,2026-12-19T10:51:25+0530,2026-12-19,throttled,429.0,,,HTTP 429; skipping host until next run
+20261219T052125-0d5936,2,1,2026-12-19T10:51:25+0530,2026-12-19,ok,200.0,75900.0,css:#tp_price_block_total_price_ww .a-offscreen,stored via css:#tp_price_block_total_price_ww .a-offscreen
+20261219T052125-0d5936,2,2,2026-12-19T10:51:25+0530,2026-12-19,throttled,,,,host asked us to slow down earlier in this run
+20261219T052125-0d5936,3,1,2026-12-19T10:51:25+0530,2026-12-19,rejected,200.0,131989.0,css:#corePrice_feature_div .a-price .a-offscreen,page title does not mention ['256']; URL may now point at another product
+20261219T052125-0d5936,3,2,2026-12-19T10:51:25+0530,2026-12-19,throttled,,,,host asked us to slow down earlier in this run
+20261219T052125-0d5936,6,2,2026-12-19T10:51:25+0530,2026-12-19,throttled,,,,host asked us to slow down earlier in this run
+20261219T052125-0d5936,4,1,2026-12-19T10:51:25+0530,2026-12-19,rejected,200.0,,,no price found by structured data or selectors
+20261219T052125-0d5936,4,2,2026-12-19T10:51:25+0530,2026-12-19,throttled,,,,host asked us to slow down earlier in this run
+20261219T052125-0d5936,5,2,2026-12-19T10:51:25+0530,2026-12-19,throttled,,,,host asked us to slow down earlier in this run

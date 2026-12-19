@@ -1,6 +1,6 @@
 # Pricing insights
 
-Built from **11 day(s)** of real prices scraped from Amazon.in and Flipkart (8 listings). Regenerated daily by the analytics workflow.
+Built from **12 day(s)** of real prices scraped from Amazon.in and Flipkart (8 listings). Regenerated daily by the analytics workflow.
 
 ## Key findings
 

@@ -1,6 +1,6 @@
 model,source,days,mean_price,min_price,max_price,std_price,cv_pct
 iPhone 17,Flipkart,11,90573.0,89100.0,93100.0,1731.0,1.91
-iPhone 16,Amazon,3,76627.0,75900.0,76990.0,514.0,0.67
+iPhone 16,Amazon,4,76445.0,75900.0,76990.0,545.0,0.71
 AirPods Pro 2,Flipkart,11,19990.0,19990.0,19990.0,0.0,0.0
 Galaxy S25,Flipkart,2,79999.0,79999.0,79999.0,0.0,0.0
 MacBook Air M4,Flipkart,11,97900.0,97900.0,97900.0,0.0,0.0
