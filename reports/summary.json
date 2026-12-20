@@ -1,56 +1,56 @@
 {
- "generated_at": "2026-12-19T09:38:23+00:00",
+ "generated_at": "2026-12-20T09:44:38+00:00",
  "data": {
   "fingerprint": {
-   "observations.csv": "aa888c827d97494c",
-   "runs.csv": "d68e965a38af26d8",
-   "reviews.csv": "58b51e5245d2fbf6"
+   "observations.csv": "916424e275f50eb2",
+   "runs.csv": "e8892116e1a57d55",
+   "reviews.csv": "9a12a358f05fe58c"
   },
-  "days": 12,
+  "days": 13,
   "listings": 8,
   "first_day": "2026-12-03",
-  "last_day": "2026-12-19",
-  "readings": 114,
-  "reviews": 22
+  "last_day": "2026-12-20",
+  "readings": 133,
+  "reviews": 23
  },
- "git_commit": "7f05b54",
+ "git_commit": "6eaf28c",
  "timings_seconds": {
-  "warehouse": 0.1,
-  "sql": 0.07,
-  "quality": 0.07,
-  "insights": 1.02,
-  "forecasting": 0.03,
+  "warehouse": 0.09,
+  "sql": 0.06,
+  "quality": 0.05,
+  "insights": 0.76,
+  "forecasting": 0.02,
   "explainability": 0,
-  "elasticity": 1.11,
-  "events": 0.32,
-  "nlp": 0.16
+  "elasticity": 0.78,
+  "events": 0.23,
+  "nlp": 0.12
  },
  "modules": {
   "quality": {
    "status": "ready",
    "score": 56,
-   "as_of": "2026-12-19T10:51:25+05:30",
-   "runs": 31,
+   "as_of": "2026-12-20T10:40:49+05:30",
+   "runs": 34,
    "first_run": "2026-12-03T18:37:20+05:30",
-   "accepted_readings": 114,
+   "accepted_readings": 133,
    "checks": [
     {
      "check": "Collection success rate",
      "status": "fail",
-     "detail": "37% of 310 page fetches produced an accepted price.",
-     "value": 0.368
+     "detail": "39% of 340 page fetches produced an accepted price.",
+     "value": 0.391
     },
     {
      "check": "Blocking / throttling",
      "status": "fail",
-     "detail": "52% of fetches were challenged, throttled or disallowed by robots.txt.",
-     "value": 0.523
+     "detail": "50% of fetches were challenged, throttled or disallowed by robots.txt.",
+     "value": 0.5
     },
     {
      "check": "Validation rejections",
      "status": "warn",
-     "detail": "22 readings rejected by price band, title or jump checks (kept out of the data).",
-     "value": 22
+     "detail": "25 readings rejected by price band, title or jump checks (kept out of the data).",
+     "value": 25
     },
     {
      "check": "Freshness",
@@ -73,14 +73,14 @@
     {
      "check": "Daily coverage",
      "status": "warn",
-     "detail": "71% of series-days since each series started have at least one reading.",
-     "value": 0.713
+     "detail": "74% of series-days since each series started have at least one reading.",
+     "value": 0.74
     },
     {
      "check": "Parsing method",
      "status": "pass",
      "detail": "92% of prices came from structured data (stable); the rest from CSS selectors (fragile).",
-     "value": 0.921
+     "value": 0.925
     },
     {
      "check": "Price outliers",
@@ -94,15 +94,15 @@
      "category": "Earbuds",
      "model": "AirPods Pro 2",
      "source": "Flipkart",
-     "attempts": 31,
-     "stored": 20,
-     "success_rate": 0.645,
-     "failure_streak": 2,
-     "last_ok": "2026-12-18T18:24:01+05:30",
-     "hours_since_ok": 16.5,
+     "attempts": 34,
+     "stored": 23,
+     "success_rate": 0.676,
+     "failure_streak": 0,
+     "last_ok": "2026-12-20T10:40:49+05:30",
+     "hours_since_ok": 0.0,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "ok": 20,
+      "ok": 23,
       "throttled": 11
      }
     },
@@ -110,17 +110,17 @@
      "category": "Smartphone",
      "model": "Galaxy S25",
      "source": "Flipkart",
-     "attempts": 31,
-     "stored": 5,
-     "success_rate": 0.161,
-     "failure_streak": 2,
-     "last_ok": "2026-12-18T18:24:01+05:30",
-     "hours_since_ok": 16.5,
+     "attempts": 34,
+     "stored": 8,
+     "success_rate": 0.235,
+     "failure_streak": 0,
+     "last_ok": "2026-12-20T10:40:49+05:30",
+     "hours_since_ok": 0.0,
      "top_failure": "site_error: retailer error page (e.g. Flipkart E002); will retry next run",
      "status_counts": {
       "site_error": 12,
       "throttled": 11,
-      "ok": 5,
+      "ok": 8,
       "rejected": 3
      }
     },
@@ -128,31 +128,31 @@
      "category": "Laptop",
      "model": "MacBook Air M4",
      "source": "Amazon",
-     "attempts": 31,
+     "attempts": 34,
      "stored": 0,
      "success_rate": 0.0,
-     "failure_streak": 31,
+     "failure_streak": 34,
      "last_ok": null,
      "hours_since_ok": null,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "throttled": 24,
-      "rejected": 7
+      "throttled": 26,
+      "rejected": 8
      }
     },
     {
      "category": "Laptop",
      "model": "MacBook Air M4",
      "source": "Flipkart",
-     "attempts": 31,
-     "stored": 20,
-     "success_rate": 0.645,
-     "failure_streak": 2,
-     "last_ok": "2026-12-18T18:24:01+05:30",
-     "hours_since_ok": 16.5,
+     "attempts": 34,
+     "stored": 23,
+     "success_rate": 0.676,
+     "failure_streak": 0,
+     "last_ok": "2026-12-20T10:40:49+05:30",
+     "hours_since_ok": 0.0,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "ok": 20,
+      "ok": 23,
       "throttled": 11
      }
     },
@@ -160,16 +160,16 @@
      "category": "Smartphone",
      "model": "iPhone 15",
      "source": "Amazon",
-     "attempts": 31,
+     "attempts": 34,
      "stored": 0,
      "success_rate": 0.0,
-     "failure_streak": 31,
+     "failure_streak": 34,
      "last_ok": null,
      "hours_since_ok": null,
      "top_failure": "blocked: bot challenge page; backing off until next run",
      "status_counts": {
-      "blocked": 18,
-      "rejected": 7,
+      "blocked": 20,
+      "rejected": 8,
       "throttled": 6
      }
     },
@@ -177,15 +177,15 @@
      "category": "Smartphone",
      "model": "iPhone 15",
      "source": "Flipkart",
-     "attempts": 31,
-     "stored": 20,
-     "success_rate": 0.645,
-     "failure_streak": 2,
-     "last_ok": "2026-12-18T18:24:01+05:30",
-     "hours_since_ok": 16.5,
+     "attempts": 34,
+     "stored": 23,
+     "success_rate": 0.676,
+     "failure_streak": 0,
+     "last_ok": "2026-12-20T10:40:49+05:30",
+     "hours_since_ok": 0.0,
      "top_failure": "throttled: HTTP 429; skipping host until next run",
      "status_counts": {
-      "ok": 20,
+      "ok": 23,
       "throttled": 11
      }
     },
@@ -193,31 +193,31 @@
      "category": "Smartphone",
      "model": "iPhone 16",
      "source": "Amazon",
-     "attempts": 31,
-     "stored": 7,
-     "success_rate": 0.226,
+     "attempts": 34,
+     "stored": 8,
+     "success_rate": 0.235,
      "failure_streak": 0,
-     "last_ok": "2026-12-19T10:51:25+05:30",
+     "last_ok": "2026-12-20T10:40:49+05:30",
      "hours_since_ok": 0.0,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "throttled": 24,
-      "ok": 7
+      "throttled": 26,
+      "ok": 8
      }
     },
     {
      "category": "Smartphone",
      "model": "iPhone 16",
      "source": "Flipkart",
-     "attempts": 31,
-     "stored": 20,
-     "success_rate": 0.645,
-     "failure_streak": 2,
-     "last_ok": "2026-12-18T18:24:01+05:30",
-     "hours_since_ok": 16.5,
+     "attempts": 34,
+     "stored": 23,
+     "success_rate": 0.676,
+     "failure_streak": 0,
+     "last_ok": "2026-12-20T10:40:49+05:30",
+     "hours_since_ok": 0.0,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "ok": 20,
+      "ok": 23,
       "throttled": 11
      }
     },
@@ -225,16 +225,16 @@
      "category": "Smartphone",
      "model": "iPhone 17",
      "source": "Amazon",
-     "attempts": 31,
+     "attempts": 34,
      "stored": 2,
-     "success_rate": 0.065,
-     "failure_streak": 24,
+     "success_rate": 0.059,
+     "failure_streak": 27,
      "last_ok": "2026-12-05T13:25:54+05:30",
-     "hours_since_ok": 333.4,
+     "hours_since_ok": 357.2,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "throttled": 24,
-      "rejected": 5,
+      "throttled": 26,
+      "rejected": 6,
       "ok": 2
      }
     },
@@ -242,15 +242,15 @@
      "category": "Smartphone",
      "model": "iPhone 17",
      "source": "Flipkart",
-     "attempts": 31,
-     "stored": 20,
-     "success_rate": 0.645,
-     "failure_streak": 2,
-     "last_ok": "2026-12-18T18:24:01+05:30",
-     "hours_since_ok": 16.5,
+     "attempts": 34,
+     "stored": 23,
+     "success_rate": 0.676,
+     "failure_streak": 0,
+     "last_ok": "2026-12-20T10:40:49+05:30",
+     "hours_since_ok": 0.0,
      "top_failure": "throttled: host asked us to slow down earlier in this run",
      "status_counts": {
-      "ok": 20,
+      "ok": 23,
       "throttled": 11
      }
     }
@@ -269,13 +269,13 @@
     },
     "current": {
      "method": "fixed product pages, structured data first",
-     "attempts": 310,
-     "accepted_share": 0.368,
+     "attempts": 340,
+     "accepted_share": 0.391,
      "status_counts": {
-      "throttled": 144,
-      "ok": 114,
-      "rejected": 22,
-      "blocked": 18,
+      "throttled": 150,
+      "ok": 133,
+      "rejected": 25,
+      "blocked": 20,
       "site_error": 12
      }
     }
@@ -283,7 +283,7 @@
   },
   "insights": {
    "status": "ready",
-   "days": 12,
+   "days": 13,
    "trends": "ready",
    "listings": 8,
    "findings": [
@@ -303,7 +303,7 @@
      "recommendation": "Exclude out-of-stock days from price comparisons; a price you cannot buy at is not competitive pressure."
     },
     {
-     "finding": "iPhone 16: Flipkart was cheaper by 9.6% on average over 3 day(s) with both prices.",
+     "finding": "iPhone 16: Flipkart was cheaper by 9.2% on average over 5 day(s) with both prices.",
      "evidence": "Days where both retailers returned a valid price.",
      "recommendation": "Match the cheaper retailer only where the gap exceeds the typical day-to-day move; smaller gaps are noise."
     },
@@ -313,7 +313,7 @@
      "recommendation": "Match the cheaper retailer only where the gap exceeds the typical day-to-day move; smaller gaps are noise."
     },
     {
-     "finding": "Most actively repriced: iPhone 17 on Flipkart (3 changes in 11 days). 6 listing(s) did not change price at all.",
+     "finding": "Most actively repriced: iPhone 17 on Flipkart (3 changes in 13 days). 6 listing(s) did not change price at all.",
      "evidence": "Day-over-day changes in the daily closing price.",
      "recommendation": "Monitor actively repriced listings more often; static ones can be checked daily."
     }
@@ -323,7 +323,7 @@
      "category": "Earbuds",
      "model": "AirPods Pro 2",
      "source": "Flipkart",
-     "date": "2026-12-18",
+     "date": "2026-12-20",
      "price": 19990.0,
      "mrp": 23900.0,
      "offer_price": 18990.0,
@@ -337,7 +337,7 @@
      "category": "Laptop",
      "model": "MacBook Air M4",
      "source": "Flipkart",
-     "date": "2026-12-18",
+     "date": "2026-12-20",
      "price": 97900.0,
      "mrp": 97900.0,
      "offer_price": 93900.0,
@@ -351,49 +351,49 @@
      "category": "Smartphone",
      "model": "Galaxy S25",
      "source": "Flipkart",
-     "date": "2026-12-18",
+     "date": "2026-12-20",
      "price": 79999.0,
      "mrp": 80999.0,
      "offer_price": 75999.0,
      "discount_pct": 1.23,
      "offer_saving_pct": 5.0,
      "rating": 4.6,
-     "review_count": 2539.0,
+     "review_count": 2545.0,
      "in_stock": true
     },
     {
      "category": "Smartphone",
      "model": "iPhone 15",
      "source": "Flipkart",
-     "date": "2026-12-18",
+     "date": "2026-12-20",
      "price": 59900.0,
      "mrp": null,
      "offer_price": 56905.0,
      "discount_pct": null,
      "offer_saving_pct": 5.0,
      "rating": 4.6,
-     "review_count": 10739.0,
+     "review_count": 10741.0,
      "in_stock": true
     },
     {
      "category": "Smartphone",
      "model": "iPhone 16",
      "source": "Amazon",
-     "date": "2026-12-19",
+     "date": "2026-12-20",
      "price": 75900.0,
      "mrp": 89900.0,
      "offer_price": null,
      "discount_pct": 15.57,
      "offer_saving_pct": null,
      "rating": 4.5,
-     "review_count": 3217.0,
+     "review_count": 3224.0,
      "in_stock": true
     },
     {
      "category": "Smartphone",
      "model": "iPhone 16",
      "source": "Flipkart",
-     "date": "2026-12-18",
+     "date": "2026-12-20",
      "price": 69900.0,
      "mrp": null,
      "offer_price": 66405.0,
@@ -421,14 +421,14 @@
      "category": "Smartphone",
      "model": "iPhone 17",
      "source": "Flipkart",
-     "date": "2026-12-18",
+     "date": "2026-12-20",
      "price": 89100.0,
      "mrp": 99900.0,
      "offer_price": 85100.0,
      "discount_pct": 10.81,
      "offer_saving_pct": 4.49,
      "rating": 4.6,
-     "review_count": 3652.0,
+     "review_count": 3659.0,
      "in_stock": true
     }
    ],
@@ -441,32 +441,32 @@
   "forecasting": {
    "status": "collecting",
    "progress": {
-    "have": 11.0,
+    "have": 13.0,
     "need": 45,
     "unit": "days per listing",
-    "pct": 24.4
+    "pct": 28.9
    },
-   "message": "Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 11."
+   "message": "Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 13."
   },
   "explainability": {
    "status": "collecting",
    "progress": {
-    "have": 11.0,
+    "have": 13.0,
     "need": 45,
     "unit": "days per listing",
-    "pct": 24.4
+    "pct": 28.9
    },
-   "message": "SHAP waits for the forecast benchmark. Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 11."
+   "message": "SHAP waits for the forecast benchmark. Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 13."
   },
   "elasticity": {
    "status": "collecting",
    "progress": {
-    "have": 12.0,
+    "have": 13.0,
     "need": 30,
     "unit": "days",
-    "pct": 40.0
+    "pct": 43.3
    },
-   "message": "Needs 30 days of real data for a price-elasticity estimate; has 12."
+   "message": "Needs 30 days of real data for a price-elasticity estimate; has 13."
   },
   "events": {
    "status": "ready",
@@ -483,16 +483,16 @@
      "unit": "% of required history",
      "pct": 0.0
     },
-    "message": "The prediction model needs 30 days and 8 drop events; has 12 days and 0 events."
+    "message": "The prediction model needs 30 days and 8 drop events; has 13 days and 0 events."
    }
   },
   "nlp": {
    "status": "ready",
-   "reviews": 22,
-   "overall_sentiment": 0.787,
-   "share_positive": 0.955,
+   "reviews": 23,
+   "overall_sentiment": 0.764,
+   "share_positive": 0.957,
    "share_negative": 0.0,
-   "rating_sentiment_correlation": 0.367,
+   "rating_sentiment_correlation": 0.308,
    "by_product": [
     {
      "category": "Earbuds",
@@ -513,8 +513,8 @@
     {
      "category": "Smartphone",
      "model": "Galaxy S25",
-     "reviews": 3,
-     "avg_sentiment": 0.948,
+     "reviews": 4,
+     "avg_sentiment": 0.779,
      "avg_rating": 5.0,
      "share_negative": 0.0
     },
@@ -546,8 +546,8 @@
    "by_aspect": [
     {
      "aspects": "performance",
-     "mentions": 7,
-     "avg_sentiment": 0.892
+     "mentions": 8,
+     "avg_sentiment": 0.815
     },
     {
      "aspects": "camera",
@@ -593,12 +593,12 @@
    "topics": {
     "status": "collecting",
     "progress": {
-     "have": 22.0,
+     "have": 23.0,
      "need": 60,
      "unit": "reviews",
-     "pct": 36.7
+     "pct": 38.3
     },
-    "message": "Needs 60 reviews of real data for topic modelling; has 22."
+    "message": "Needs 60 reviews of real data for topic modelling; has 23."
    },
    "figure": "review_aspects.png",
    "most_negative": [
@@ -609,16 +609,16 @@
      "body": "Highly recommended. I Purchased an Iphone 17 My Dream But After I purchased it I Lost My Iphone 17 just 2 days In Buss Stand, But I am Paying EMI On Flipkart I "
     },
     {
+     "model": "Galaxy S25",
+     "rating": 5.0,
+     "sentiment": 0.2716,
+     "body": "Highly recommended. Upgraded from Galaxy S21FE...Its feels soooo smooth"
+    },
+    {
      "model": "iPhone 15",
      "rating": 4.0,
      "sentiment": 0.4215,
      "body": "Value-for-money. Nice photo"
-    },
-    {
-     "model": "iPhone 16",
-     "rating": 5.0,
-     "sentiment": 0.5719,
-     "body": "Excellent. Suits me"
     }
    ]
   },
@@ -644,7 +644,7 @@
      "question": "How has the Amazon-minus-Flipkart price gap moved day by day for each product?",
      "business_use": "is one retailer consistently undercutting the other, or does the lead switch?",
      "technique": "self-join of the daily fact on product and date (via v_price_gap).",
-     "rows": 4
+     "rows": 6
     },
     {
      "name": "04_share_of_days_cheaper",
@@ -658,7 +658,7 @@
      "question": "How much did each listing's price change from its previous observed day?",
      "business_use": "the raw feed for price-change alerts.",
      "technique": "LAG() over each listing's ordered history.",
-     "rows": 62
+     "rows": 75
     },
     {
      "name": "06_price_change_frequency",
@@ -672,7 +672,7 @@
      "question": "What is each listing's 7-day rolling average price, and how far is today's price from it?",
      "business_use": "smooths noise; a price well below its rolling average is a deal.",
      "technique": "AVG() with a ROWS frame (6 PRECEDING to CURRENT ROW).",
-     "rows": 62
+     "rows": 75
     },
     {
      "name": "08_price_volatility",
@@ -721,7 +721,7 @@
      "question": "How have prices moved per category since tracking began (first day = 100)?",
      "business_use": "one comparable line per category for an executive summary.",
      "technique": "FIRST_VALUE() to index each listing, then averaging across listings in a category.",
-     "rows": 34
+     "rows": 39
     },
     {
      "name": "15_collection_success_by_retailer",
@@ -755,11 +755,11 @@
    "tables": {
     "dim_product": 6,
     "dim_source": 2,
-    "dim_date": 17,
-    "fact_price_reading": 114,
-    "fact_daily_price": 98,
-    "fact_collection_attempt": 310,
-    "fact_review": 22
+    "dim_date": 18,
+    "fact_price_reading": 133,
+    "fact_daily_price": 111,
+    "fact_collection_attempt": 340,
+    "fact_review": 23
    }
   }
  },
@@ -779,9 +779,13 @@
     "2026-12-14",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "prices": [
+    19990.0,
+    19990.0,
     19990.0,
     19990.0,
     19990.0,
@@ -795,6 +799,8 @@
     19990.0
    ],
    "offers": [
+    18990.0,
+    18990.0,
     18990.0,
     18990.0,
     18990.0,
@@ -823,9 +829,13 @@
     "2026-12-14",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "prices": [
+    97900.0,
+    97900.0,
     97900.0,
     97900.0,
     97900.0,
@@ -849,6 +859,8 @@
     93900.0,
     93900.0,
     93900.0,
+    93900.0,
+    93900.0,
     93900.0
    ]
   },
@@ -858,13 +870,19 @@
    "source": "Flipkart",
    "dates": [
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "prices": [
+    79999.0,
+    79999.0,
     79999.0,
     79999.0
    ],
    "offers": [
+    75999.0,
+    75999.0,
     75999.0,
     75999.0
    ]
@@ -884,9 +902,13 @@
     "2026-12-14",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "prices": [
+    59900.0,
+    59900.0,
     59900.0,
     59900.0,
     59900.0,
@@ -910,6 +932,8 @@
     56905.0,
     56905.0,
     56905.0,
+    56905.0,
+    56905.0,
     56905.0
    ]
   },
@@ -921,15 +945,18 @@
     "2026-12-05",
     "2026-12-11",
     "2026-12-17",
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-20"
    ],
    "prices": [
     76990.0,
     76990.0,
     75900.0,
+    75900.0,
     75900.0
    ],
    "offers": [
+    null,
     null,
     null,
     null,
@@ -951,9 +978,13 @@
     "2026-12-14",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "prices": [
+    69900.0,
+    69900.0,
     69900.0,
     69900.0,
     69900.0,
@@ -967,6 +998,8 @@
     69900.0
    ],
    "offers": [
+    66405.0,
+    66405.0,
     66405.0,
     66405.0,
     66405.0,
@@ -1009,7 +1042,9 @@
     "2026-12-14",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "prices": [
     89100.0,
@@ -1018,6 +1053,8 @@
     93100.0,
     93100.0,
     93100.0,
+    89100.0,
+    89100.0,
     89100.0,
     89100.0,
     89100.0,
@@ -1031,6 +1068,8 @@
     89100.0,
     89100.0,
     89100.0,
+    85100.0,
+    85100.0,
     85100.0,
     85100.0,
     85100.0,

@@ -1,6 +1,6 @@
 # Pricing insights
 
-Built from **12 day(s)** of real prices scraped from Amazon.in and Flipkart (8 listings). Regenerated daily by the analytics workflow.
+Built from **13 day(s)** of real prices scraped from Amazon.in and Flipkart (8 listings). Regenerated daily by the analytics workflow.
 
 ## Key findings
 
@@ -16,7 +16,7 @@ Recommendation: Track the offer price as its own series: retailers compete on of
 Evidence: schema.org availability on the product page.  
 Recommendation: Exclude out-of-stock days from price comparisons; a price you cannot buy at is not competitive pressure.
 
-**4. iPhone 16: Flipkart was cheaper by 9.6% on average over 3 day(s) with both prices.**  
+**4. iPhone 16: Flipkart was cheaper by 9.2% on average over 5 day(s) with both prices.**  
 Evidence: Days where both retailers returned a valid price.  
 Recommendation: Match the cheaper retailer only where the gap exceeds the typical day-to-day move; smaller gaps are noise.
 
@@ -24,7 +24,7 @@ Recommendation: Match the cheaper retailer only where the gap exceeds the typica
 Evidence: Days where both retailers returned a valid price.  
 Recommendation: Match the cheaper retailer only where the gap exceeds the typical day-to-day move; smaller gaps are noise.
 
-**6. Most actively repriced: iPhone 17 on Flipkart (3 changes in 11 days). 6 listing(s) did not change price at all.**  
+**6. Most actively repriced: iPhone 17 on Flipkart (3 changes in 13 days). 6 listing(s) did not change price at all.**  
 Evidence: Day-over-day changes in the daily closing price.  
 Recommendation: Monitor actively repriced listings more often; static ones can be checked daily.
 
