@@ -339,3 +339,33 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261220T051049-8ec25f,4,1,2026-12-20T10:40:49+0530,2026-12-20,rejected,200.0,,,no price found by structured data or selectors
 20261220T051049-8ec25f,4,2,2026-12-20T10:40:49+0530,2026-12-20,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
 20261220T051049-8ec25f,5,2,2026-12-20T10:40:49+0530,2026-12-20,ok,200.0,19990.0,json-ld,stored via json-ld
+20261220T122739-a12feb,1,1,2026-12-20T17:57:39+0530,2026-12-20,rejected,200.0,73990.0,css:#tp_price_block_total_price_ww .a-offscreen,page title does not mention ['128']; URL may now point at another product
+20261220T122739-a12feb,1,2,2026-12-20T17:57:39+0530,2026-12-20,ok,200.0,59900.0,json-ld,stored via json-ld
+20261220T122739-a12feb,2,1,2026-12-20T17:57:39+0530,2026-12-20,ok,200.0,75900.0,css:#tp_price_block_total_price_ww .a-offscreen,stored via css:#tp_price_block_total_price_ww .a-offscreen
+20261220T122739-a12feb,2,2,2026-12-20T17:57:39+0530,2026-12-20,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261220T122739-a12feb,3,1,2026-12-20T17:57:39+0530,2026-12-20,rejected,200.0,131989.0,css:#corePrice_feature_div .a-price .a-offscreen,page title does not mention ['256']; URL may now point at another product
+20261220T122739-a12feb,3,2,2026-12-20T17:57:39+0530,2026-12-20,ok,200.0,89100.0,json-ld,stored via json-ld
+20261220T122739-a12feb,6,2,2026-12-20T17:57:39+0530,2026-12-20,ok,200.0,79999.0,json-ld,stored via json-ld
+20261220T122739-a12feb,4,1,2026-12-20T17:57:39+0530,2026-12-20,rejected,200.0,,,no price found by structured data or selectors
+20261220T122739-a12feb,4,2,2026-12-20T17:57:39+0530,2026-12-20,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261220T122739-a12feb,5,2,2026-12-20T17:57:39+0530,2026-12-20,ok,200.0,19990.0,json-ld,stored via json-ld
+20261220T214044-1780b3,1,1,2026-12-21T03:10:44+0530,2026-12-21,rejected,200.0,73990.0,css:#tp_price_block_total_price_ww .a-offscreen,page title does not mention ['128']; URL may now point at another product
+20261220T214044-1780b3,1,2,2026-12-21T03:10:44+0530,2026-12-21,ok,200.0,59900.0,json-ld,stored via json-ld
+20261220T214044-1780b3,2,1,2026-12-21T03:10:44+0530,2026-12-21,ok,200.0,75900.0,css:#tp_price_block_total_price_ww .a-offscreen,stored via css:#tp_price_block_total_price_ww .a-offscreen
+20261220T214044-1780b3,2,2,2026-12-21T03:10:44+0530,2026-12-21,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261220T214044-1780b3,3,1,2026-12-21T03:10:44+0530,2026-12-21,rejected,200.0,131989.0,css:#corePrice_feature_div .a-price .a-offscreen,page title does not mention ['256']; URL may now point at another product
+20261220T214044-1780b3,3,2,2026-12-21T03:10:44+0530,2026-12-21,ok,200.0,89100.0,json-ld,stored via json-ld
+20261220T214044-1780b3,6,2,2026-12-21T03:10:44+0530,2026-12-21,ok,200.0,79999.0,json-ld,stored via json-ld
+20261220T214044-1780b3,4,1,2026-12-21T03:10:44+0530,2026-12-21,rejected,200.0,,,no price found by structured data or selectors
+20261220T214044-1780b3,4,2,2026-12-21T03:10:44+0530,2026-12-21,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261220T214044-1780b3,5,2,2026-12-21T03:10:44+0530,2026-12-21,ok,200.0,19990.0,json-ld,stored via json-ld
+20261221T054809-8d5686,1,1,2026-12-21T11:18:09+0530,2026-12-21,rejected,200.0,73990.0,css:#tp_price_block_total_price_ww .a-offscreen,page title does not mention ['128']; URL may now point at another product
+20261221T054809-8d5686,1,2,2026-12-21T11:18:09+0530,2026-12-21,ok,200.0,59900.0,json-ld,stored via json-ld
+20261221T054809-8d5686,2,1,2026-12-21T11:18:09+0530,2026-12-21,ok,200.0,75900.0,css:#tp_price_block_total_price_ww .a-offscreen,stored via css:#tp_price_block_total_price_ww .a-offscreen
+20261221T054809-8d5686,2,2,2026-12-21T11:18:09+0530,2026-12-21,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261221T054809-8d5686,3,1,2026-12-21T11:18:09+0530,2026-12-21,rejected,200.0,131989.0,css:#corePrice_feature_div .a-price .a-offscreen,page title does not mention ['256']; URL may now point at another product
+20261221T054809-8d5686,3,2,2026-12-21T11:18:09+0530,2026-12-21,ok,200.0,89100.0,json-ld,stored via json-ld
+20261221T054809-8d5686,6,2,2026-12-21T11:18:09+0530,2026-12-21,ok,200.0,79999.0,json-ld,stored via json-ld
+20261221T054809-8d5686,4,1,2026-12-21T11:18:09+0530,2026-12-21,rejected,200.0,,,no price found by structured data or selectors
+20261221T054809-8d5686,4,2,2026-12-21T11:18:09+0530,2026-12-21,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261221T054809-8d5686,5,2,2026-12-21T11:18:09+0530,2026-12-21,ok,200.0,19990.0,json-ld,stored via json-ld
