@@ -4,15 +4,15 @@ Every module below runs on the scraped data in `data/real/` only. Modules that n
 
 ## 1. Forecast benchmark (7-day horizon)
 
-> **Collecting data.** Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 16. `████░░░░░░` 36%
+> **Collecting data.** Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 17. `████░░░░░░` 38%
 
 ## 2. Explainability (SHAP)
 
-> **Collecting data.** SHAP waits for the forecast benchmark. Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 16. `████░░░░░░` 36%
+> **Collecting data.** SHAP waits for the forecast benchmark. Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 17. `████░░░░░░` 38%
 
 ## 3. Price elasticity and pricing simulation
 
-> **Collecting data.** Needs 30 days of real data for a price-elasticity estimate; has 16. `█████░░░░░` 53%
+> **Collecting data.** Needs 30 days of real data for a price-elasticity estimate; has 17. `██████░░░░` 57%
 
 ## 4. Price-drop events
 
@@ -20,21 +20,21 @@ Every module below runs on the scraped data in `data/real/` only. Modules that n
 
 **Drop prediction (next 7 days):**
 
-> **Collecting data.** The prediction model needs 30 days and 8 drop events; has 16 days and 0 events. `░░░░░░░░░░` 0%
+> **Collecting data.** The prediction model needs 30 days and 8 drop events; has 17 days and 0 events. `░░░░░░░░░░` 0%
 
 ## 5. Review sentiment and topics
 
-23 review snippets. Average sentiment +0.76; 96% positive, 0% negative. Sentiment vs star rating correlation: 0.31.
+24 review snippets. Average sentiment +0.74; 96% positive, 0% negative. Sentiment vs star rating correlation: 0.27.
 
 ![Aspects](figures/review_aspects.png)
 
 | category   | model          |   reviews |   avg_sentiment |   avg_rating |   share_negative |
 |:-----------|:---------------|----------:|----------------:|-------------:|-----------------:|
-| Earbuds    | AirPods Pro 2  |         3 |           0.897 |         5    |                0 |
-| Laptop     | MacBook Air M4 |         3 |           0.865 |         5    |                0 |
-| Smartphone | Galaxy S25     |         4 |           0.779 |         5    |                0 |
-| Smartphone | iPhone 15      |         4 |           0.689 |         4.75 |                0 |
-| Smartphone | iPhone 16      |         3 |           0.732 |         5    |                0 |
-| Smartphone | iPhone 17      |         6 |           0.704 |         5    |                0 |
+| Earbuds    | AirPods Pro 2  |         3 |           0.897 |          5   |                0 |
+| Laptop     | MacBook Air M4 |         3 |           0.865 |          5   |                0 |
+| Smartphone | Galaxy S25     |         4 |           0.779 |          5   |                0 |
+| Smartphone | iPhone 15      |         5 |           0.603 |          4.8 |                0 |
+| Smartphone | iPhone 16      |         3 |           0.732 |          5   |                0 |
+| Smartphone | iPhone 17      |         6 |           0.704 |          5   |                0 |
 
-> **Collecting data.** Needs 60 reviews of real data for topic modelling; has 23. `████░░░░░░` 38%
+> **Collecting data.** Needs 60 reviews of real data for topic modelling; has 24. `████░░░░░░` 40%
