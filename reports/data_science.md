@@ -4,15 +4,15 @@ Every module below runs on the scraped data in `data/real/` only. Modules that n
 
 ## 1. Forecast benchmark (7-day horizon)
 
-> **Collecting data.** Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 19. `████░░░░░░` 42%
+> **Collecting data.** Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 20. `████░░░░░░` 44%
 
 ## 2. Explainability (SHAP)
 
-> **Collecting data.** SHAP waits for the forecast benchmark. Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 19. `████░░░░░░` 42%
+> **Collecting data.** SHAP waits for the forecast benchmark. Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 20. `████░░░░░░` 44%
 
 ## 3. Price elasticity and pricing simulation
 
-> **Collecting data.** Needs 30 days of real data for a price-elasticity estimate; has 19. `██████░░░░` 63%
+> **Collecting data.** Needs 30 days of real data for a price-elasticity estimate; has 20. `███████░░░` 67%
 
 ## 4. Price-drop events
 
@@ -24,7 +24,7 @@ Every module below runs on the scraped data in `data/real/` only. Modules that n
 
 **Drop prediction (next 7 days):**
 
-> **Collecting data.** The prediction model needs 30 days and 8 drop events; has 19 days and 1 events. `█░░░░░░░░░` 12%
+> **Collecting data.** The prediction model needs 30 days and 8 drop events; has 20 days and 1 events. `█░░░░░░░░░` 12%
 
 ## 5. Review sentiment and topics
 
