@@ -24,3 +24,4 @@ date,year,month,month_name,iso_week,day_of_week,day_name,is_weekend,is_month_end
 2026-12-25,2026,12,Dec,52,4,Fri,0,1,Year-end sale,1
 2026-12-26,2026,12,Dec,52,5,Sat,1,1,Year-end sale,1
 2026-12-27,2026,12,Dec,52,6,Sun,1,1,Year-end sale,1
+2026-12-28,2026,12,Dec,53,0,Mon,0,1,Year-end sale,1

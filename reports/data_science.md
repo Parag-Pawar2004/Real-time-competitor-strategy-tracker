@@ -4,27 +4,29 @@ Every module below runs on the scraped data in `data/real/` only. Modules that n
 
 ## 1. Forecast benchmark (7-day horizon)
 
-> **Collecting data.** Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 20. `████░░░░░░` 44%
+> **Collecting data.** Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 21. `█████░░░░░` 47%
 
 ## 2. Explainability (SHAP)
 
-> **Collecting data.** SHAP waits for the forecast benchmark. Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 20. `████░░░░░░` 44%
+> **Collecting data.** SHAP waits for the forecast benchmark. Needs 45 days per listing of real data for a 7-day forecast benchmark (on at least 2 listings); has 21. `█████░░░░░` 47%
 
 ## 3. Price elasticity and pricing simulation
 
-> **Collecting data.** Needs 30 days of real data for a price-elasticity estimate; has 20. `███████░░░` 67%
+> **Collecting data.** Needs 30 days of real data for a price-elasticity estimate; has 21. `███████░░░` 70%
 
 ## 4. Price-drop events
 
-1 drop events (≥5% below the prior 7-day high) detected so far.
+3 drop events (≥5% below the prior 7-day high) detected so far.
 
 | model     | source   | date       |   prior_7d_high |   price |   drop_pct |
 |:----------|:---------|:-----------|----------------:|--------:|-----------:|
 | iPhone 16 | Amazon   | 2026-12-26 |           75900 |   71999 |      -5.14 |
+| iPhone 16 | Amazon   | 2026-12-27 |           75900 |   71999 |      -5.14 |
+| iPhone 16 | Amazon   | 2026-12-28 |           75900 |   71999 |      -5.14 |
 
 **Drop prediction (next 7 days):**
 
-> **Collecting data.** The prediction model needs 30 days and 8 drop events; has 20 days and 1 events. `█░░░░░░░░░` 12%
+> **Collecting data.** The prediction model needs 30 days and 8 drop events; has 21 days and 3 events. `████░░░░░░` 38%
 
 ## 5. Review sentiment and topics
 
