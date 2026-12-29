@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28T12:24:44+00:00",
-  "git_commit": "4269ba6",
+  "updated_at": "2026-12-29T11:38:02+00:00",
+  "git_commit": "2765666",
   "data_fingerprint": {
-    "observations.csv": "481f6a78563e471b",
-    "runs.csv": "abb8f7eadc2eb2b1",
-    "reviews.csv": "045352545ca8a564"
+    "observations.csv": "18138322ba173c5e",
+    "runs.csv": "d7cdcb040a4d03c5",
+    "reviews.csv": "1c8f79d9228c5846"
   },
   "tracker": "registry only (mlflow failed: UnsupportedTrackingStoreURIException)",
   "modules": {
@@ -12,39 +12,39 @@
       "status": "ready",
       "headline": {
         "score": 61.0,
-        "runs": 57.0,
-        "accepted_readings": 267.0
+        "runs": 59.0,
+        "accepted_readings": 279.0
       }
     },
     "insights": {
       "status": "ready",
       "headline": {
-        "days": 21.0,
+        "days": 22.0,
         "listings": 8.0
       }
     },
     "forecasting": {
       "status": "collecting",
       "headline": {
-        "progress_have": 21.0,
+        "progress_have": 22.0,
         "progress_need": 45.0,
-        "progress_pct": 46.7
+        "progress_pct": 48.9
       }
     },
     "explainability": {
       "status": "collecting",
       "headline": {
-        "progress_have": 21.0,
+        "progress_have": 22.0,
         "progress_need": 45.0,
-        "progress_pct": 46.7
+        "progress_pct": 48.9
       }
     },
     "elasticity": {
       "status": "collecting",
       "headline": {
-        "progress_have": 21.0,
+        "progress_have": 22.0,
         "progress_need": 30.0,
-        "progress_pct": 70.0
+        "progress_pct": 73.3
       }
     },
     "events": {
@@ -54,11 +54,11 @@
     "nlp": {
       "status": "ready",
       "headline": {
-        "reviews": 24.0,
-        "overall_sentiment": 0.743,
-        "share_positive": 0.958,
+        "reviews": 25.0,
+        "overall_sentiment": 0.752,
+        "share_positive": 0.96,
         "share_negative": 0.0,
-        "rating_sentiment_correlation": 0.265
+        "rating_sentiment_correlation": 0.268
       }
     },
     "sql": {
