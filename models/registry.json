@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-29T11:38:02+00:00",
-  "git_commit": "2765666",
+  "updated_at": "2026-12-30T11:15:36+00:00",
+  "git_commit": "cc4cdd6",
   "data_fingerprint": {
-    "observations.csv": "18138322ba173c5e",
-    "runs.csv": "d7cdcb040a4d03c5",
+    "observations.csv": "fb9655b722ab4a0b",
+    "runs.csv": "702d8cb2bde727cb",
     "reviews.csv": "1c8f79d9228c5846"
   },
   "tracker": "registry only (mlflow failed: UnsupportedTrackingStoreURIException)",
@@ -12,39 +12,39 @@
       "status": "ready",
       "headline": {
         "score": 61.0,
-        "runs": 59.0,
-        "accepted_readings": 279.0
+        "runs": 61.0,
+        "accepted_readings": 291.0
       }
     },
     "insights": {
       "status": "ready",
       "headline": {
-        "days": 22.0,
+        "days": 23.0,
         "listings": 8.0
       }
     },
     "forecasting": {
       "status": "collecting",
       "headline": {
-        "progress_have": 22.0,
+        "progress_have": 23.0,
         "progress_need": 45.0,
-        "progress_pct": 48.9
+        "progress_pct": 51.1
       }
     },
     "explainability": {
       "status": "collecting",
       "headline": {
-        "progress_have": 22.0,
+        "progress_have": 23.0,
         "progress_need": 45.0,
-        "progress_pct": 48.9
+        "progress_pct": 51.1
       }
     },
     "elasticity": {
       "status": "collecting",
       "headline": {
-        "progress_have": 22.0,
+        "progress_have": 23.0,
         "progress_need": 30.0,
-        "progress_pct": 73.3
+        "progress_pct": 76.7
       }
     },
     "events": {

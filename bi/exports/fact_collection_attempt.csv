@@ -589,3 +589,23 @@ run_id,product_id,source_id,started_at,date,status,http_status,price,method,mess
 20261229T071636-39d78f,4,1,2026-12-29T12:46:36+0530,2026-12-29,throttled,,,,host asked us to slow down earlier in this run
 20261229T071636-39d78f,4,2,2026-12-29T12:46:36+0530,2026-12-29,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
 20261229T071636-39d78f,5,2,2026-12-29T12:46:36+0530,2026-12-29,ok,200.0,19990.0,json-ld,stored via json-ld
+20261229T200224-58f9d3,1,1,2026-12-30T01:32:24+0530,2026-12-30,blocked,200.0,,,bot challenge page; backing off until next run
+20261229T200224-58f9d3,1,2,2026-12-30T01:32:24+0530,2026-12-30,ok,200.0,59900.0,json-ld,stored via json-ld
+20261229T200224-58f9d3,2,1,2026-12-30T01:32:24+0530,2026-12-30,throttled,,,,host asked us to slow down earlier in this run
+20261229T200224-58f9d3,2,2,2026-12-30T01:32:24+0530,2026-12-30,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261229T200224-58f9d3,3,1,2026-12-30T01:32:24+0530,2026-12-30,throttled,,,,host asked us to slow down earlier in this run
+20261229T200224-58f9d3,3,2,2026-12-30T01:32:24+0530,2026-12-30,ok,200.0,89100.0,json-ld,stored via json-ld
+20261229T200224-58f9d3,6,2,2026-12-30T01:32:24+0530,2026-12-30,ok,200.0,79999.0,json-ld,stored via json-ld
+20261229T200224-58f9d3,4,1,2026-12-30T01:32:24+0530,2026-12-30,throttled,,,,host asked us to slow down earlier in this run
+20261229T200224-58f9d3,4,2,2026-12-30T01:32:24+0530,2026-12-30,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261229T200224-58f9d3,5,2,2026-12-30T01:32:24+0530,2026-12-30,ok,200.0,19990.0,json-ld,stored via json-ld
+20261230T063934-568d22,1,1,2026-12-30T12:09:34+0530,2026-12-30,blocked,200.0,,,bot challenge page; backing off until next run
+20261230T063934-568d22,1,2,2026-12-30T12:09:34+0530,2026-12-30,ok,200.0,59900.0,json-ld,stored via json-ld
+20261230T063934-568d22,2,1,2026-12-30T12:09:34+0530,2026-12-30,throttled,,,,host asked us to slow down earlier in this run
+20261230T063934-568d22,2,2,2026-12-30T12:09:34+0530,2026-12-30,ok,200.0,69900.0,json-ld,stored via json-ld (listed as out of stock)
+20261230T063934-568d22,3,1,2026-12-30T12:09:34+0530,2026-12-30,throttled,,,,host asked us to slow down earlier in this run
+20261230T063934-568d22,3,2,2026-12-30T12:09:34+0530,2026-12-30,ok,200.0,89100.0,json-ld,stored via json-ld
+20261230T063934-568d22,6,2,2026-12-30T12:09:34+0530,2026-12-30,ok,200.0,79999.0,json-ld,stored via json-ld
+20261230T063934-568d22,4,1,2026-12-30T12:09:34+0530,2026-12-30,throttled,,,,host asked us to slow down earlier in this run
+20261230T063934-568d22,4,2,2026-12-30T12:09:34+0530,2026-12-30,ok,200.0,97900.0,json-ld,stored via json-ld (listed as out of stock)
+20261230T063934-568d22,5,2,2026-12-30T12:09:34+0530,2026-12-30,ok,200.0,19990.0,json-ld,stored via json-ld
