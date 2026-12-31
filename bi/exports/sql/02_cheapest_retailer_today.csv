@@ -1,3 +1,4 @@
 category,model,date,amazon_price,flipkart_price,cheaper,saving,saving_pct
+Smartphone,iPhone 15,2026-12-31,63990.0,59900.0,Flipkart,4090.0,6.83
 Smartphone,iPhone 17,2026-12-05,94900.0,91200.0,Flipkart,3700.0,4.06
-Smartphone,iPhone 16,2026-12-28,71999.0,69900.0,Flipkart,2099.0,3.0
+Smartphone,iPhone 16,2026-12-31,71999.0,69900.0,Flipkart,2099.0,3.0

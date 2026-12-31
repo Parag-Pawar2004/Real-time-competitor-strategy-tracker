@@ -1,9 +1,10 @@
 model,source,days_observed,price_changes,changes_per_day,avg_days_between_changes
-iPhone 16,Amazon,11,2,0.2,5.0
-iPhone 17,Flipkart,23,3,0.136,7.3
-AirPods Pro 2,Flipkart,23,0,0.0,
-Galaxy S25,Flipkart,14,0,0.0,
-MacBook Air M4,Flipkart,23,0,0.0,
-iPhone 15,Flipkart,23,0,0.0,
-iPhone 16,Flipkart,23,0,0.0,
+iPhone 16,Amazon,12,2,0.182,5.5
+iPhone 17,Flipkart,24,3,0.13,7.7
+AirPods Pro 2,Flipkart,24,0,0.0,
+Galaxy S25,Flipkart,15,0,0.0,
+MacBook Air M4,Flipkart,24,0,0.0,
+iPhone 15,Flipkart,24,0,0.0,
+iPhone 16,Flipkart,24,0,0.0,
+iPhone 15,Amazon,1,0,,
 iPhone 17,Amazon,1,0,,

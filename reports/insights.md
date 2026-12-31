@@ -1,6 +1,6 @@
 # Pricing insights
 
-Built from **23 day(s)** of real prices scraped from Amazon.in and Flipkart (8 listings). Regenerated daily by the analytics workflow.
+Built from **24 day(s)** of real prices scraped from Amazon.in and Flipkart (9 listings). Regenerated daily by the analytics workflow.
 
 ## Key findings
 
@@ -16,15 +16,19 @@ Recommendation: Track the offer price as its own series: retailers compete on of
 Evidence: schema.org availability on the product page.  
 Recommendation: Exclude out-of-stock days from price comparisons; a price you cannot buy at is not competitive pressure.
 
-**4. iPhone 16: Flipkart was cheaper by 7.3% on average over 11 day(s) with both prices.**  
+**4. iPhone 15: Flipkart was cheaper by 6.8% on average over 1 day(s) with both prices.**  
 Evidence: Days where both retailers returned a valid price.  
 Recommendation: Match the cheaper retailer only where the gap exceeds the typical day-to-day move; smaller gaps are noise.
 
-**5. iPhone 17: Flipkart was cheaper by 4.1% on average over 1 day(s) with both prices.**  
+**5. iPhone 16: Flipkart was cheaper by 7.0% on average over 12 day(s) with both prices.**  
 Evidence: Days where both retailers returned a valid price.  
 Recommendation: Match the cheaper retailer only where the gap exceeds the typical day-to-day move; smaller gaps are noise.
 
-**6. Most actively repriced: iPhone 17 on Flipkart (3 changes in 23 days). 6 listing(s) did not change price at all.**  
+**6. iPhone 17: Flipkart was cheaper by 4.1% on average over 1 day(s) with both prices.**  
+Evidence: Days where both retailers returned a valid price.  
+Recommendation: Match the cheaper retailer only where the gap exceeds the typical day-to-day move; smaller gaps are noise.
+
+**7. Most actively repriced: iPhone 17 on Flipkart (3 changes in 24 days). 7 listing(s) did not change price at all.**  
 Evidence: Day-over-day changes in the daily closing price.  
 Recommendation: Monitor actively repriced listings more often; static ones can be checked daily.
 
@@ -35,6 +39,7 @@ Recommendation: Monitor actively repriced listings more often; static ones can b
 | Earbuds    | AirPods Pro 2  | Flipkart |   19990 | 23900 |         18990 |           16.4 |      4.6 | True       |
 | Laptop     | MacBook Air M4 | Flipkart |   97900 | 97900 |         93900 |            0   |      4.7 | False      |
 | Smartphone | Galaxy S25     | Flipkart |   79999 | 80999 |         75999 |            1.2 |      4.6 | True       |
+| Smartphone | iPhone 15      | Amazon   |   63990 | 69900 |           nan |            8.5 |      4.5 |            |
 | Smartphone | iPhone 15      | Flipkart |   59900 |   nan |         56905 |          nan   |      4.6 | True       |
 | Smartphone | iPhone 16      | Amazon   |   71999 | 89900 |           nan |           19.9 |      4.5 | True       |
 | Smartphone | iPhone 16      | Flipkart |   69900 |   nan |         66405 |          nan   |      4.6 | False      |
