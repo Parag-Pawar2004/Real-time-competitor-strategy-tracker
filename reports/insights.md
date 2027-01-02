@@ -1,6 +1,6 @@
 # Pricing insights
 
-Built from **25 day(s)** of real prices scraped from Amazon.in and Flipkart (9 listings). Regenerated daily by the analytics workflow.
+Built from **26 day(s)** of real prices scraped from Amazon.in and Flipkart (9 listings). Regenerated daily by the analytics workflow.
 
 ## Key findings
 
@@ -28,7 +28,7 @@ Recommendation: Match the cheaper retailer only where the gap exceeds the typica
 Evidence: Days where both retailers returned a valid price.  
 Recommendation: Match the cheaper retailer only where the gap exceeds the typical day-to-day move; smaller gaps are noise.
 
-**7. Most actively repriced: iPhone 17 on Flipkart (3 changes in 25 days). 6 listing(s) did not change price at all.**  
+**7. Most actively repriced: iPhone 17 on Flipkart (3 changes in 26 days). 6 listing(s) did not change price at all.**  
 Evidence: Day-over-day changes in the daily closing price.  
 Recommendation: Monitor actively repriced listings more often; static ones can be checked daily.
 

@@ -8,16 +8,16 @@ Each query answers one business question against the star-schema warehouse (`ana
 | [02](#02_cheapest_retailer_today) | For each product on the latest day both retailers were observed, which one is cheaper and by how much? | CTE + MAX(date) per product + CASE. | 3 |
 | [03](#03_price_gap_trend) | How has the Amazon-minus-Flipkart price gap moved day by day for each product? | self-join of the daily fact on product and date (via v_price_gap). | 14 |
 | [04](#04_share_of_days_cheaper) | On what share of days was each retailer the cheaper one, per product? | conditional aggregation (SUM over CASE). | 3 |
-| [05](#05_daily_price_change) | How much did each listing's price change from its previous observed day? | LAG() over each listing's ordered history. | 155 |
+| [05](#05_daily_price_change) | How much did each listing's price change from its previous observed day? | LAG() over each listing's ordered history. | 161 |
 | [06](#06_price_change_frequency) | How often does each retailer reprice each product? | LAG() in a CTE, then aggregation of the change flags. | 9 |
-| [07](#07_rolling_7day_average) | What is each listing's 7-day rolling average price, and how far is today's price from it? | AVG() with a ROWS frame (6 PRECEDING to CURRENT ROW). | 155 |
+| [07](#07_rolling_7day_average) | What is each listing's 7-day rolling average price, and how far is today's price from it? | AVG() with a ROWS frame (6 PRECEDING to CURRENT ROW). | 161 |
 | [08](#08_price_volatility) | Which listings have the most volatile prices? | standard deviation from E[x^2] - E[x]^2 (SQLite has no STDEV), coefficient of variation. | 7 |
 | [09](#09_discount_depth) | How deep is the current discount from MRP on each listing, where MRP is shown? | filtering NULLs, ratio arithmetic, latest-row selection. | 7 |
 | [10](#10_lowest_price_and_when) | What is the lowest price ever seen for each listing, when, and how far is the current price above it? | two ranked CTEs (lowest, newest) joined back together. | 9 |
 | [11](#11_price_drop_events) | When did a listing's price fall at least 5% below its highest price of the previous 7 days? | MAX() over a frame that excludes the current row. | 4 |
 | [12](#12_sale_event_effect) | Are prices lower during known sale windows than outside them? | join to the date dimension, grouped comparison. | 9 |
 | [13](#13_weekday_pattern) | Do prices differ by day of week? | each day's price indexed to its listing's mean, then averaged by weekday. | 7 |
-| [14](#14_category_price_index) | How have prices moved per category since tracking began (first day = 100)? | FIRST_VALUE() to index each listing, then averaging across listings in a category. | 75 |
+| [14](#14_category_price_index) | How have prices moved per category since tracking began (first day = 100)? | FIRST_VALUE() to index each listing, then averaging across listings in a category. | 78 |
 | [15](#15_collection_success_by_retailer) | How reliable is collection per retailer, and what goes wrong when it fails? | grouped percentages plus a correlated breakdown by status. | 8 |
 | [16](#16_failure_streaks) | What are the longest runs of consecutive failed fetches per listing? | gaps-and-islands (difference of two ROW_NUMBER sequences). | 20 |
 | [17](#17_review_rating_distribution) | How are review star ratings distributed per product, and what share is 4 stars or above? | conditional aggregation across rating buckets. | 6 |
@@ -52,15 +52,15 @@ ORDER BY category, model, source;
 
 | category   | model          | source   |   price |   mrp |   rating | observed_at              |
 |:-----------|:---------------|:---------|--------:|------:|---------:|:-------------------------|
-| Earbuds    | AirPods Pro 2  | Flipkart |   19990 | 23900 |      4.6 | 2027-01-01T12:34:02+0530 |
-| Laptop     | MacBook Air M4 | Flipkart |   97900 | 97900 |      4.7 | 2027-01-01T12:33:54+0530 |
-| Smartphone | Galaxy S25     | Flipkart |   80999 |   nan |      4.6 | 2027-01-01T12:33:46+0530 |
+| Earbuds    | AirPods Pro 2  | Flipkart |   19990 | 23900 |      4.6 | 2027-01-02T12:04:26+0530 |
+| Laptop     | MacBook Air M4 | Flipkart |   97900 | 97900 |      4.7 | 2027-01-02T12:04:19+0530 |
+| Smartphone | Galaxy S25     | Flipkart |   80999 |   nan |      4.6 | 2027-01-02T12:04:12+0530 |
 | Smartphone | iPhone 15      | Amazon   |   63990 | 69900 |      4.5 | 2026-12-31T01:08:35+0530 |
-| Smartphone | iPhone 15      | Flipkart |   59900 |   nan |      4.6 | 2027-01-01T12:33:24+0530 |
+| Smartphone | iPhone 15      | Flipkart |   59900 |   nan |      4.6 | 2027-01-02T12:03:49+0530 |
 | Smartphone | iPhone 16      | Amazon   |   71999 | 89900 |      4.5 | 2026-12-31T01:08:43+0530 |
-| Smartphone | iPhone 16      | Flipkart |   69900 |   nan |      4.6 | 2027-01-01T12:33:32+0530 |
+| Smartphone | iPhone 16      | Flipkart |   69900 |   nan |      4.6 | 2027-01-02T12:03:57+0530 |
 | Smartphone | iPhone 17      | Amazon   |   94900 | 99900 |      4.7 | 2026-12-05T13:26:13+0530 |
-| Smartphone | iPhone 17      | Flipkart |   89100 | 99900 |      4.6 | 2027-01-01T12:33:40+0530 |
+| Smartphone | iPhone 17      | Flipkart |   89100 | 99900 |      4.6 | 2027-01-02T12:04:06+0530 |
 
 <a id="02_cheapest_retailer_today"></a>
 ## 02. For each product on the latest day both retailers were observed, which one is cheaper and by how much?
@@ -194,7 +194,7 @@ ORDER BY model, source, date;
 | Earbuds    | AirPods Pro 2 | Flipkart | 2026-12-16 |   19990 |            19990 |        0 |            0 |
 | Earbuds    | AirPods Pro 2 | Flipkart | 2026-12-17 |   19990 |            19990 |        0 |            0 |
 
-_Showing 10 of 155 rows._
+_Showing 10 of 161 rows._
 
 <a id="06_price_change_frequency"></a>
 ## 06. How often does each retailer reprice each product?
@@ -228,12 +228,12 @@ ORDER BY changes_per_day DESC;
 | model          | source   |   days_observed |   price_changes |   changes_per_day |   avg_days_between_changes |
 |:---------------|:---------|----------------:|----------------:|------------------:|---------------------------:|
 | iPhone 16      | Amazon   |              12 |               2 |             0.182 |                        5.5 |
-| iPhone 17      | Flipkart |              25 |               3 |             0.125 |                        8   |
-| Galaxy S25     | Flipkart |              16 |               1 |             0.067 |                       15   |
-| AirPods Pro 2  | Flipkart |              25 |               0 |             0     |                      nan   |
-| MacBook Air M4 | Flipkart |              25 |               0 |             0     |                      nan   |
-| iPhone 15      | Flipkart |              25 |               0 |             0     |                      nan   |
-| iPhone 16      | Flipkart |              25 |               0 |             0     |                      nan   |
+| iPhone 17      | Flipkart |              26 |               3 |             0.12  |                        8.3 |
+| Galaxy S25     | Flipkart |              17 |               1 |             0.063 |                       16   |
+| AirPods Pro 2  | Flipkart |              26 |               0 |             0     |                      nan   |
+| MacBook Air M4 | Flipkart |              26 |               0 |             0     |                      nan   |
+| iPhone 15      | Flipkart |              26 |               0 |             0     |                      nan   |
+| iPhone 16      | Flipkart |              26 |               0 |             0     |                      nan   |
 | iPhone 15      | Amazon   |               1 |               0 |           nan     |                      nan   |
 | iPhone 17      | Amazon   |               1 |               0 |           nan     |                      nan   |
 
@@ -273,7 +273,7 @@ ORDER BY model, source, date;
 | AirPods Pro 2 | Flipkart | 2026-12-16 |   19990 |            19990 |                7 |                0 |
 | AirPods Pro 2 | Flipkart | 2026-12-17 |   19990 |            19990 |                7 |                0 |
 
-_Showing 10 of 155 rows._
+_Showing 10 of 161 rows._
 
 <a id="08_price_volatility"></a>
 ## 08. Which listings have the most volatile prices?
@@ -304,12 +304,12 @@ ORDER BY cv_pct DESC;
 | model          | source   |   days |   mean_price |   min_price |   max_price |   std_price |   cv_pct |
 |:---------------|:---------|-------:|-------------:|------------:|------------:|------------:|---------:|
 | iPhone 16      | Amazon   |     12 |        74781 |       71999 |       76990 |        2005 |     2.68 |
-| iPhone 17      | Flipkart |     25 |        89748 |       89100 |       93100 |        1361 |     1.52 |
-| Galaxy S25     | Flipkart |     16 |        80062 |       79999 |       80999 |         242 |     0.3  |
-| AirPods Pro 2  | Flipkart |     25 |        19990 |       19990 |       19990 |           0 |     0    |
-| MacBook Air M4 | Flipkart |     25 |        97900 |       97900 |       97900 |           0 |     0    |
-| iPhone 15      | Flipkart |     25 |        59900 |       59900 |       59900 |           0 |     0    |
-| iPhone 16      | Flipkart |     25 |        69900 |       69900 |       69900 |           0 |     0    |
+| iPhone 17      | Flipkart |     26 |        89723 |       89100 |       93100 |        1341 |     1.49 |
+| Galaxy S25     | Flipkart |     17 |        80117 |       79999 |       80999 |         322 |     0.4  |
+| AirPods Pro 2  | Flipkart |     26 |        19990 |       19990 |       19990 |           0 |     0    |
+| MacBook Air M4 | Flipkart |     26 |        97900 |       97900 |       97900 |           0 |     0    |
+| iPhone 15      | Flipkart |     26 |        59900 |       59900 |       59900 |           0 |     0    |
+| iPhone 16      | Flipkart |     26 |        69900 |       69900 |       69900 |           0 |     0    |
 
 <a id="09_discount_depth"></a>
 ## 09. How deep is the current discount from MRP on each listing, where MRP is shown?
@@ -338,12 +338,12 @@ ORDER BY discount_pct DESC;
 | category   | model          | source   | date       |   mrp |   price |   discount_pct |
 |:-----------|:---------------|:---------|:-----------|------:|--------:|---------------:|
 | Smartphone | iPhone 16      | Amazon   | 2026-12-31 | 89900 |   71999 |           19.9 |
-| Earbuds    | AirPods Pro 2  | Flipkart | 2027-01-01 | 23900 |   19990 |           16.4 |
-| Smartphone | iPhone 17      | Flipkart | 2027-01-01 | 99900 |   89100 |           10.8 |
+| Earbuds    | AirPods Pro 2  | Flipkart | 2027-01-02 | 23900 |   19990 |           16.4 |
+| Smartphone | iPhone 17      | Flipkart | 2027-01-02 | 99900 |   89100 |           10.8 |
 | Smartphone | iPhone 15      | Amazon   | 2026-12-31 | 69900 |   63990 |            8.5 |
 | Smartphone | iPhone 17      | Amazon   | 2026-12-05 | 99900 |   94900 |            5   |
 | Smartphone | Galaxy S25     | Flipkart | 2026-12-31 | 80999 |   79999 |            1.2 |
-| Laptop     | MacBook Air M4 | Flipkart | 2027-01-01 | 97900 |   97900 |            0   |
+| Laptop     | MacBook Air M4 | Flipkart | 2027-01-02 | 97900 |   97900 |            0   |
 
 <a id="10_lowest_price_and_when"></a>
 ## 10. What is the lowest price ever seen for each listing, when, and how far is the current price above it?
@@ -453,12 +453,12 @@ ORDER BY sale_effect_pct;
 | iPhone 15      | Amazon   |            63990 |                nan |           1 |             0 |            nan    |
 | iPhone 17      | Amazon   |              nan |              94900 |           0 |             1 |            nan    |
 | iPhone 16      | Amazon   |            73950 |              76445 |           8 |             4 |             -3.26 |
-| iPhone 17      | Flipkart |            89100 |              90346 |          12 |            13 |             -1.38 |
-| Galaxy S25     | Flipkart |            79999 |              80249 |          12 |             4 |             -0.31 |
-| AirPods Pro 2  | Flipkart |            19990 |              19990 |          12 |            13 |              0    |
-| MacBook Air M4 | Flipkart |            97900 |              97900 |          12 |            13 |              0    |
-| iPhone 15      | Flipkart |            59900 |              59900 |          12 |            13 |              0    |
-| iPhone 16      | Flipkart |            69900 |              69900 |          12 |            13 |              0    |
+| iPhone 17      | Flipkart |            89100 |              90257 |          12 |            14 |             -1.28 |
+| Galaxy S25     | Flipkart |            79999 |              80399 |          12 |             5 |             -0.5  |
+| AirPods Pro 2  | Flipkart |            19990 |              19990 |          12 |            14 |              0    |
+| MacBook Air M4 | Flipkart |            97900 |              97900 |          12 |            14 |              0    |
+| iPhone 15      | Flipkart |            59900 |              59900 |          12 |            14 |              0    |
+| iPhone 16      | Flipkart |            69900 |              69900 |          12 |            14 |              0    |
 
 <a id="13_weekday_pattern"></a>
 ## 13. Do prices differ by day of week?
@@ -488,11 +488,11 @@ ORDER BY day_of_week;
 |   day_of_week | day_name   |   observations |   avg_price_index |
 |--------------:|:-----------|---------------:|------------------:|
 |             0 | Mon        |             19 |             99.76 |
-|             1 | Tue        |             17 |            100.13 |
+|             1 | Tue        |             17 |            100.12 |
 |             2 | Wed        |             23 |            100.13 |
-|             3 | Thu        |             32 |            100    |
-|             4 | Fri        |             24 |            100.05 |
-|             5 | Sat        |             21 |            100.04 |
+|             3 | Thu        |             32 |             99.99 |
+|             4 | Fri        |             24 |            100.04 |
+|             5 | Sat        |             27 |            100.04 |
 |             6 | Sun        |             19 |             99.88 |
 
 <a id="14_category_price_index"></a>
@@ -533,7 +533,7 @@ ORDER BY category, date;
 | Earbuds    | 2026-12-16 |           100 |          1 |
 | Earbuds    | 2026-12-17 |           100 |          1 |
 
-_Showing 10 of 75 rows._
+_Showing 10 of 78 rows._
 
 <a id="15_collection_success_by_retailer"></a>
 ## 15. How reliable is collection per retailer, and what goes wrong when it fails?
@@ -559,14 +559,14 @@ ORDER BY s.source, attempts DESC;
 
 | source   | status     |   attempts |   pct_of_retailer |
 |:---------|:-----------|-----------:|------------------:|
-| Amazon   | throttled  |        151 |              58.1 |
-| Amazon   | rejected   |         48 |              18.5 |
-| Amazon   | blocked    |         41 |              15.8 |
-| Amazon   | ok         |         20 |               7.7 |
-| Flipkart | ok         |        291 |              74.6 |
-| Flipkart | throttled  |         84 |              21.5 |
-| Flipkart | site_error |         12 |               3.1 |
-| Flipkart | rejected   |          3 |               0.8 |
+| Amazon   | throttled  |        157 |              58.6 |
+| Amazon   | rejected   |         48 |              17.9 |
+| Amazon   | blocked    |         43 |              16   |
+| Amazon   | ok         |         20 |               7.5 |
+| Flipkart | ok         |        303 |              75.4 |
+| Flipkart | throttled  |         84 |              20.9 |
+| Flipkart | site_error |         12 |               3   |
+| Flipkart | rejected   |          3 |               0.7 |
 
 <a id="16_failure_streaks"></a>
 ## 16. What are the longest runs of consecutive failed fetches per listing?
@@ -602,16 +602,16 @@ LIMIT 20;
 
 | model          | source   |   consecutive_failures | from_run                 | to_run                   | statuses                      |
 |:---------------|:---------|-----------------------:|:-------------------------|:-------------------------|:------------------------------|
-| MacBook Air M4 | Amazon   |                     65 | 2026-12-03T18:37:20+0530 | 2027-01-01T12:33:21+0530 | throttled,rejected            |
+| MacBook Air M4 | Amazon   |                     67 | 2026-12-03T18:37:20+0530 | 2027-01-02T12:03:47+0530 | throttled,rejected            |
 | iPhone 15      | Amazon   |                     61 | 2026-12-03T18:37:20+0530 | 2026-12-30T12:09:34+0530 | blocked,throttled,rejected    |
-| iPhone 17      | Amazon   |                     58 | 2026-12-06T02:06:15+0530 | 2027-01-01T12:33:21+0530 | throttled,rejected            |
+| iPhone 17      | Amazon   |                     60 | 2026-12-06T02:06:15+0530 | 2027-01-02T12:03:47+0530 | throttled,rejected            |
 | Galaxy S25     | Flipkart |                     24 | 2026-12-03T18:37:20+0530 | 2026-12-17T02:39:18+0530 | rejected,site_error,throttled |
 | iPhone 16      | Amazon   |                      8 | 2026-12-06T02:06:15+0530 | 2026-12-10T08:43:01+0530 | throttled                     |
 | iPhone 16      | Amazon   |                      6 | 2026-12-12T15:11:50+0530 | 2026-12-16T14:09:25+0530 | throttled                     |
+| iPhone 15      | Amazon   |                      5 | 2026-12-31T12:04:35+0530 | 2027-01-02T12:03:47+0530 | blocked                       |
 | iPhone 16      | Amazon   |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
 | iPhone 16      | Amazon   |                      5 | 2026-12-17T11:29:12+0530 | 2026-12-18T18:24:01+0530 | throttled                     |
 | iPhone 16      | Amazon   |                      5 | 2026-12-24T19:34:42+0530 | 2026-12-26T04:29:59+0530 | throttled                     |
-| iPhone 17      | Amazon   |                      5 | 2026-12-03T18:37:20+0530 | 2026-12-04T13:29:28+0530 | throttled                     |
 
 _Showing 10 of 20 rows._
 
@@ -682,14 +682,14 @@ ORDER BY model, source, price_move;
 
 | model          | source   | price_move   |   days |   avg_new_ratings_per_day |
 |:---------------|:---------|:-------------|-------:|--------------------------:|
-| AirPods Pro 2  | Flipkart | unchanged    |     23 |                       0   |
+| AirPods Pro 2  | Flipkart | unchanged    |     24 |                       0   |
 | Galaxy S25     | Flipkart | price rose   |      1 |                       4   |
-| Galaxy S25     | Flipkart | unchanged    |     14 |                       7.4 |
-| MacBook Air M4 | Flipkart | unchanged    |     24 |                       0   |
-| iPhone 15      | Flipkart | unchanged    |     22 |                       0.8 |
+| Galaxy S25     | Flipkart | unchanged    |     15 |                       7.1 |
+| MacBook Air M4 | Flipkart | unchanged    |     25 |                       0   |
+| iPhone 15      | Flipkart | unchanged    |     23 |                       0.8 |
 | iPhone 16      | Amazon   | price fell   |      2 |                      16   |
 | iPhone 16      | Amazon   | unchanged    |      9 |                      17.4 |
-| iPhone 16      | Flipkart | unchanged    |     20 |                       0.7 |
+| iPhone 16      | Flipkart | unchanged    |     21 |                       0.6 |
 | iPhone 17      | Flipkart | price fell   |      1 |                       1   |
 | iPhone 17      | Flipkart | price rose   |      2 |                      11.5 |
 
